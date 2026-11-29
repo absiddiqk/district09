@@ -33,8 +33,7 @@
         const SHADES = [
             { name: "Black",    cls: "black",   key: "black" },
             { name: "White",    cls: "white",   key: "white" },
-            { name: "Brown",    cls: "brown",   key: "brown" },
-            { name: "Dark Grey", cls: "darkgrey", key: "darkgrey" }
+            { name: "Brown",    cls: "brown",   key: "brown" }
         ];
         const SWATCH_HEX = { black: "#171717", white: "#ffffff", skyblue: "#8dafc0", brown: "#694a38", grey: "#4a4a4a", darkgrey: "#38393c", navy: "#172b4d" };
 
@@ -55,9 +54,9 @@
 
         const PRODUCTS = [
             { id: "classic-henley", category: "henley", group: "classic", status: "available", name: "D09 Classic Henley — Long Sleeve",
-              tag: "CLASSIC / LONG SLEEVE", price: 30000, offerPrice: 25000, sizes: ["S", "M", "L", "XL", "2XL"], colors: shadesFor("plain") },
+              tag: "CLASSIC / LONG SLEEVE", price: 28500, offerPrice: 25000, sizes: ["S", "M", "L", "XL", "2XL"], colors: shadesFor("plain") },
             { id: "short-sleeve-henley", category: "henley", group: "classic", status: "available", name: "D09 Classic Henley — Short Sleeve",
-              tag: "CLASSIC / SHORT SLEEVE", price: 30000, offerPrice: 25000, sizes: ["S", "M", "L", "XL", "2XL"], colors: shadesFor("short_sleeve") },
+              tag: "CLASSIC / SHORT SLEEVE", price: 28500, offerPrice: 25000, sizes: ["S", "M", "L", "XL", "2XL"], colors: shadesFor("short_sleeve") },
             { id: "striped-henley", category: "henley", group: "classic", status: "soon", name: "D09 Striped Henley",
               tag: "COMING SOON", image: "stripped_henley.jpg", note: "A new striped Henley is on the way.", waitlist: "GET DROP UPDATES" },
             { id: "plain-trouser", category: "trousers", group: "trousers", status: "available", name: "D09 Plain Trouser",
