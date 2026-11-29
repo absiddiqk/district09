@@ -311,6 +311,11 @@
                 ["photos/model-6.jpg", "Models in black henleys photographed from below"],
                 ["photos/model-7.jpg", "Model in the black long-sleeve henley looking at a phone"]
             ],
+            "classic-henley|White": [
+                ["photos/model-12.jpg", "Model in the white long-sleeve henley with his arms crossed"],
+                ["photos/model-9.jpg", "Model in the white long-sleeve henley and black trousers against a white backdrop"],
+                ["photos/model-8.jpg", "Model in the white long-sleeve henley with her arms crossed"]
+            ],
             "classic-henley|Brown": [
                 ["photos/model-3.jpg", "Model wearing the brown long-sleeve henley"],
                 ["photos/model-2.jpg", "Model in the brown long-sleeve henley beside a model in the white short-sleeve henley"],
