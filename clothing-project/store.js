@@ -33,7 +33,8 @@
         const SHADES = [
             { name: "Black",    cls: "black",   key: "black" },
             { name: "White",    cls: "white",   key: "white" },
-            { name: "Burnt Orange", cls: "brown", key: "brown" }
+            { name: "Burnt Orange", cls: "brown", key: "brown" },
+            { name: "Navy Blue", cls: "navy", key: "navy" }
         ];
         const SWATCH_HEX = { black: "#171717", white: "#ffffff", skyblue: "#8dafc0", brown: "#a4501f", grey: "#4a4a4a", darkgrey: "#38393c", navy: "#172b4d" };
 
@@ -1436,7 +1437,7 @@
 
         /* ---------- PRODUCT CARDS (picture + price only) ---------- */
         // Cards show the background-free cutout of each colour (falls back to the original photo).
-        const IMG_VERSION = "20261130a"; // bump when product images change so browsers fetch the new files
+        const IMG_VERSION = "20261130b"; // bump when product images change so browsers fetch the new files
         const cutoutSrc = img => "cutouts/" + img.replace(/\.jpg$/, "") + ".webp?v=" + IMG_VERSION;
         function productCardHtml(p) {
             const first = p.colors ? p.colors[0] : null;

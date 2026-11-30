@@ -11,14 +11,14 @@ const CATALOG = {
     price: 28500,
     offer_price: 25000, // during the offer window (OFFER_START to OFFER_END)
     sizes: ["S", "M", "L", "XL", "2XL"],
-    colors: ["Black", "White", "Burnt Orange"],
+    colors: ["Black", "White", "Burnt Orange", "Navy Blue"],
   },
   "short-sleeve-henley": {
     name: "D09 Short Sleeve Henley",
     price: 28500,
     offer_price: 25000, // during the offer window (OFFER_START to OFFER_END)
     sizes: ["S", "M", "L", "XL", "2XL"],
-    colors: ["Black", "White", "Burnt Orange"],
+    colors: ["Black", "White", "Burnt Orange", "Navy Blue"],
   },
   "d09-signature-henley": {
     name: "D09 Signature Henley — Long Sleeve",
