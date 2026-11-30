@@ -1682,7 +1682,7 @@
             if (year) year.textContent = new Date().getFullYear();
             updatePaymentModeNotice();
             // "Coming soon" pop-up: once per visit, never over sign-in or tracking pages.
-            if (!/\/(account|track)\.html$/.test(location.pathname)) {
+            if (!/\/(account|track)\.html$/.test(location.pathname) && !/[?&](payment|reference)=/.test(location.search)) {
                 let seen = false;
                 try { seen = sessionStorage.getItem("d09_soon_seen") === "1"; } catch { /* storage blocked: show it */ }
                 if (!seen) {
