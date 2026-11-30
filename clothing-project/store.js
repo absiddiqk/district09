@@ -33,9 +33,9 @@
         const SHADES = [
             { name: "Black",    cls: "black",   key: "black" },
             { name: "White",    cls: "white",   key: "white" },
-            { name: "Brown",    cls: "brown",   key: "brown" }
+            { name: "Burnt Orange", cls: "brown", key: "brown" }
         ];
-        const SWATCH_HEX = { black: "#171717", white: "#ffffff", skyblue: "#8dafc0", brown: "#694a38", grey: "#4a4a4a", darkgrey: "#38393c", navy: "#172b4d" };
+        const SWATCH_HEX = { black: "#171717", white: "#ffffff", skyblue: "#8dafc0", brown: "#a4501f", grey: "#4a4a4a", darkgrey: "#38393c", navy: "#172b4d" };
 
         const shadesFor = prefix => SHADES.map(s => ({ name: s.name, hex: SWATCH_HEX[s.key], img: `${prefix}_${s.key}.jpg` }));
         const plainTrouserColors = [
@@ -316,14 +316,14 @@
                 ["photos/model-9.jpg", "Model in the white long-sleeve henley and black trousers against a white backdrop"],
                 ["photos/model-8.jpg", "Model in the white long-sleeve henley with her arms crossed"]
             ],
-            "classic-henley|Brown": [
-                ["photos/model-3.jpg", "Model wearing the brown long-sleeve henley"],
-                ["photos/model-2.jpg", "Model in the brown long-sleeve henley beside a model in the white short-sleeve henley"],
-                ["photos/model-5.jpg", "Models in the brown long-sleeve and white short-sleeve henleys"]
+            "classic-henley|Burnt Orange": [
+                ["photos/model-3.jpg", "Model wearing the burnt orange long-sleeve henley"],
+                ["photos/model-2.jpg", "Model in the burnt orange long-sleeve henley beside a model in the white short-sleeve henley"],
+                ["photos/model-5.jpg", "Models in the burnt orange long-sleeve and white short-sleeve henleys"]
             ],
             "short-sleeve-henley|White": [
-                ["photos/model-2.jpg", "Model in the white short-sleeve henley beside a model in the brown long-sleeve henley"],
-                ["photos/model-5.jpg", "Models in the white short-sleeve and brown long-sleeve henleys"]
+                ["photos/model-2.jpg", "Model in the white short-sleeve henley beside a model in the burnt orange long-sleeve henley"],
+                ["photos/model-5.jpg", "Models in the white short-sleeve and burnt orange long-sleeve henleys"]
             ]
         };
 
@@ -1436,7 +1436,7 @@
 
         /* ---------- PRODUCT CARDS (picture + price only) ---------- */
         // Cards show the background-free cutout of each colour (falls back to the original photo).
-        const IMG_VERSION = "20261111b"; // bump when product images change so browsers fetch the new files
+        const IMG_VERSION = "20261130a"; // bump when product images change so browsers fetch the new files
         const cutoutSrc = img => "cutouts/" + img.replace(/\.jpg$/, "") + ".webp?v=" + IMG_VERSION;
         function productCardHtml(p) {
             const first = p.colors ? p.colors[0] : null;
@@ -1546,16 +1546,16 @@
             // Model photos for the home slideshow. Each links to the piece worn (colour index in the product's colours).
             const MODEL_SLIDES = [
                 { photo: "photos/model-1.jpg", id: "classic-henley", ci: 0, alt: "Two models wearing the black long-sleeve henley" },
-                { photo: "photos/model-2.jpg", id: "classic-henley", ci: 2, alt: "Model in the brown long-sleeve henley beside a model in the white short-sleeve henley" },
-                { photo: "photos/model-3.jpg", id: "classic-henley", ci: 2, alt: "Model wearing the brown long-sleeve henley" },
+                { photo: "photos/model-2.jpg", id: "classic-henley", ci: 2, alt: "Model in the burnt orange long-sleeve henley beside a model in the white short-sleeve henley" },
+                { photo: "photos/model-3.jpg", id: "classic-henley", ci: 2, alt: "Model wearing the burnt orange long-sleeve henley" },
                 { photo: "photos/model-4.jpg", id: "classic-henley", ci: 0, alt: "Two models in black henleys and trousers" },
-                { photo: "photos/model-5.jpg", id: "classic-henley", ci: 2, alt: "Models in the brown long-sleeve and white short-sleeve henleys" },
+                { photo: "photos/model-5.jpg", id: "classic-henley", ci: 2, alt: "Models in the burnt orange long-sleeve and white short-sleeve henleys" },
                 { photo: "photos/model-6.jpg", id: "classic-henley", ci: 0, alt: "Models in black henleys photographed from below" },
                 { photo: "photos/model-7.jpg", id: "classic-henley", ci: 0, alt: "Model in the black long-sleeve henley looking at a phone" },
                 { photo: "photos/model-8.jpg", id: "classic-henley", ci: 1, alt: "Model in the white long-sleeve henley with her arms crossed" },
                 { photo: "photos/model-9.jpg", id: "classic-henley", ci: 1, alt: "Model in the white long-sleeve henley and black trousers against a white backdrop" },
-                { photo: "photos/model-10.jpg", id: "classic-henley", ci: 2, alt: "Model in the white short-sleeve henley sitting beside a model in the brown long-sleeve henley" },
-                { photo: "photos/model-11.jpg", id: "short-sleeve-henley", ci: 1, alt: "Close-up of the white short-sleeve henley with a model in the brown long-sleeve henley behind" }
+                { photo: "photos/model-10.jpg", id: "classic-henley", ci: 2, alt: "Model in the white short-sleeve henley sitting beside a model in the burnt orange long-sleeve henley" },
+                { photo: "photos/model-11.jpg", id: "short-sleeve-henley", ci: 1, alt: "Close-up of the white short-sleeve henley with a model in the burnt orange long-sleeve henley behind" }
             ];
             const items = MODEL_SLIDES.map(m => { const p = byId[m.id]; return p && p.colors[m.ci] ? { p, c: p.colors[m.ci], ci: m.ci, photo: m.photo, alt: m.alt } : null; }).filter(Boolean);
             if (!items.length) { slider.hidden = true; return; }
