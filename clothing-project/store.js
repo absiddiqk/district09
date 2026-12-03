@@ -825,7 +825,16 @@
                         track("details_saved_after_checkout", { marketing_consent: saved.customer.marketing_consent });
                         box.innerHTML = `
                             <h3>DETAILS SAVED</h3>
-                            <p>Next time your name, phone and delivery address fill in automatically at checkout.${saved.customer.marketing_consent ? " We&rsquo;ll email you about new drops and offers." : ""}${saved.welcomed ? " A confirmation email is on its way." : ""}</p>`;
+                            <p>Next time your name, phone and delivery address fill in automatically at checkout.${saved.customer.marketing_consent ? " We&rsquo;ll email you about new drops and offers." : ""}${saved.welcomed ? " A confirmation email is on its way." : ""}</p>
+                            <a class="button" href="shop.html">CONTINUE SHOPPING</a>
+                            <button type="button" class="button button-secondary" id="savedSignOut">SIGN OUT</button>`;
+                        const out = box.querySelector("#savedSignOut");
+                        out.addEventListener("click", async () => {
+                            out.disabled = true;
+                            try { await acctApi("logout", "POST"); } catch { /* cookie may already be gone */ }
+                            applyCustomer(null);
+                            box.innerHTML = `<h3>SIGNED OUT</h3><p>You&rsquo;ve been signed out. Sign in any time to see your orders.</p><a class="button" href="shop.html">CONTINUE SHOPPING</a>`;
+                        });
                     } catch (err) { setMsg(err.message); busy(btn, false); }
                 });
             }

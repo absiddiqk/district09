@@ -169,21 +169,30 @@
         } catch (err) { if (box.isConnected) box.innerHTML = `<h2>YOUR ORDERS</h2><p class="track-help">${esc(err.message)}</p>`; }
     }
 
-    function showRegistered(c, emailed) {
+    // Shown after every successful save: first save = registered, later saves = details saved.
+    function showSaved(c, registered, emailed) {
         const first = String(c.name || "").trim().split(/\s+/)[0];
+        const title = registered ? "YOU&rsquo;RE REGISTERED" + (first ? ", " + esc(first.toUpperCase()) : "") : "DETAILS SAVED";
+        const text = registered
+            ? "You&rsquo;re signed in and your details are saved." + (emailed ? " We&rsquo;ve sent a confirmation to " + esc(c.email) + "." : "")
+            : "Your details are saved. They&rsquo;ll fill in automatically at checkout.";
+        document.querySelectorAll(".registered-overlay").forEach(n => n.remove());
         const box = document.createElement("div");
         box.className = "registered-overlay";
         box.innerHTML = `<div class="registered-card" role="dialog" aria-modal="true" aria-labelledby="regTitle">
-            <h2 id="regTitle">YOU&rsquo;RE REGISTERED${first ? ", " + esc(first.toUpperCase()) : ""}</h2>
-            <p>You&rsquo;re signed in and your details are saved.${emailed ? " We&rsquo;ve sent a confirmation to " + esc(c.email) + "." : ""}</p>
-            <a class="button" href="shop.html" id="regShop">KEEP SHOPPING</a>
-            <button type="button" class="button button-secondary" id="regClose">VIEW MY ACCOUNT</button>
+            <button type="button" class="registered-x" id="regX" aria-label="Close">&times;</button>
+            <h2 id="regTitle">${title}</h2>
+            <p>${text}</p>
+            <a class="button" href="shop.html" id="regShop">CONTINUE SHOPPING</a>
+            <button type="button" class="button button-secondary" id="regSignOut">SIGN OUT</button>
         </div>`;
         document.body.appendChild(box);
-        const close = () => box.remove();
-        box.querySelector("#regClose").addEventListener("click", close);
+        const close = () => { box.remove(); document.removeEventListener("keydown", onKey); };
+        const onKey = e => { if (e.key === "Escape") close(); };
+        box.querySelector("#regX").addEventListener("click", close);
+        box.querySelector("#regSignOut").addEventListener("click", () => { close(); const out = app.querySelector("#acLogout"); if (out) out.click(); });
         box.addEventListener("click", e => { if (e.target === box) close(); });
-        document.addEventListener("keydown", function k(e) { if (e.key === "Escape") { close(); document.removeEventListener("keydown", k); } });
+        document.addEventListener("keydown", onKey);
         box.querySelector("#regShop").focus();
     }
 
@@ -231,7 +240,7 @@
                     D().applyCustomer(customer);
                     D().track("profile_saved", { marketing_consent: customer.marketing_consent });
                     viewProfile(customer, false, true);
-                    if (registered) showRegistered(customer, welcomed);
+                    showSaved(customer, registered, welcomed);
                 } catch (err) { setMsg(err.message); busy(btn, false, true); }
             });
             app.querySelector("#acLogout").addEventListener("click", async () => {

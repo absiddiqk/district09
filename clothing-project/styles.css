@@ -951,3 +951,6 @@
 .coming-soon-brand{margin:0 0 14px;font-size:11px;letter-spacing:.3em;font-weight:700;color:#5c5952}
 .coming-soon-card h2{margin:0 0 14px;font-size:clamp(2rem,9vw,2.8rem);letter-spacing:.12em;line-height:1.05}
 .coming-soon-card .modal-note{margin:0}
+
+.registered-card{position:relative}
+.registered-x{position:absolute;top:8px;right:12px;background:none;border:0;font-size:28px;line-height:1;cursor:pointer;color:#171717;padding:6px 10px}
