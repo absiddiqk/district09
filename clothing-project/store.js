@@ -58,8 +58,6 @@
               tag: "CLASSIC / LONG SLEEVE", price: 28500, offerPrice: 25000, sizes: ["S", "M", "L", "XL", "2XL"], colors: shadesFor("plain") },
             { id: "short-sleeve-henley", category: "henley", group: "classic", status: "available", name: "D09 Classic Henley — Short Sleeve",
               tag: "CLASSIC / SHORT SLEEVE", price: 28500, offerPrice: 25000, sizes: ["S", "M", "L", "XL", "2XL"], colors: shadesFor("short_sleeve") },
-            { id: "striped-henley", category: "henley", group: "classic", status: "soon", name: "D09 Striped Henley",
-              tag: "COMING SOON", image: "stripped_henley.jpg", note: "A new striped Henley is on the way.", waitlist: "GET DROP UPDATES" },
             { id: "plain-trouser", category: "trousers", group: "trousers", status: "available", name: "D09 Plain Trouser",
               tag: "PLAIN TROUSER", price: 30000, sizes: trouserSizes, colors: plainTrouserColors,
               note: "Available in waist sizes 30, 32, 34 and 36." },
