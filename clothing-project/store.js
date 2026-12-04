@@ -134,7 +134,7 @@
         /* ---------- STATE ---------- */
         let bag = loadBag();
         const selection = {}; // productId -> { color: index, size: 'M' }
-        PRODUCTS.forEach(p => { if (p.status === "available" || p.status === "price-pending") selection[p.id] = { color: 0, size: p.sizes[0] }; });
+        PRODUCTS.forEach(p => { if (p.status === "available" || p.status === "price-pending") selection[p.id] = { color: 0, size: p.sizes[0], qty: 1 }; });
 
         function loadBag() {
             try {
@@ -258,6 +258,14 @@
                         <span class="option-label">Size: <b class="current-size">${esc(sel.size)}</b></span>
                         <div class="size-pills" role="group" aria-label="Size">
                             ${p.sizes.map(s => `<button type="button" class="size-pill" data-action="size" data-size="${s}" aria-pressed="${s === sel.size}">${s}</button>`).join("")}
+                        </div>
+                    </div>
+                    <div class="option-row">
+                        <span class="option-label">Quantity</span>
+                        <div class="qty-stepper" role="group" aria-label="Quantity">
+                            <button type="button" data-action="qty-dec" aria-label="Decrease quantity" disabled>&minus;</button>
+                            <span class="qty-value" aria-live="polite">${sel.qty || 1}</span>
+                            <button type="button" data-action="qty-inc" aria-label="Increase quantity">+</button>
                         </div>
                     </div>
                 </div>
@@ -438,6 +446,15 @@
             }
         }
 
+        function setQty(card, p, qty) {
+            qty = Math.max(1, Math.min(MAX_QTY, qty));
+            selection[p.id].qty = qty;
+            const v = $(".qty-value", card); if (v) v.textContent = qty;
+            const dec = $('[data-action="qty-dec"]', card), inc = $('[data-action="qty-inc"]', card);
+            if (dec) dec.disabled = qty <= 1;
+            if (inc) inc.disabled = qty >= MAX_QTY;
+        }
+
         function setSize(card, p, size) {
             selection[p.id].size = size;
             $$(".size-pill", card).forEach(b => b.setAttribute("aria-pressed", String(b.dataset.size === size)));
@@ -459,20 +476,23 @@
             if (!p) return;
 
             if (action === "color") { setColor(card, p, Number(btn.dataset.index)); track("colour_selected", { product_id: p.id, colour: p.colors[selection[p.id].color].name }); }
+            else if (action === "qty-dec") { setQty(card, p, (selection[p.id].qty || 1) - 1); }
+            else if (action === "qty-inc") { setQty(card, p, (selection[p.id].qty || 1) + 1); }
             else if (action === "size") { setSize(card, p, btn.dataset.size); track("size_selected", { product_id: p.id, size: btn.dataset.size }); }
             else if (action === "buy") {
                 const s = selection[p.id];
                 if (p.colors[s.color]?.status === "soon") return;
-                addItem(p.id, p.colors[s.color].name, s.size);
-                track("buy_now", { product_id: p.id, product_name: p.name, colour: p.colors[s.color].name, size: s.size, price: p.price });
+                addItem(p.id, p.colors[s.color].name, s.size, s.qty);
+                track("buy_now", { product_id: p.id, product_name: p.name, colour: p.colors[s.color].name, size: s.size, quantity: s.qty || 1, price: p.price });
                 showCheckoutForm();
                 openModal("checkoutModal");
             }
             else if (action === "add") {
                 const s = selection[p.id];
                 if (p.colors[s.color]?.status === "soon") return;
-                addItem(p.id, p.colors[s.color].name, s.size);
-                track("added_to_bag", { product_id: p.id, product_name: p.name, colour: p.colors[s.color].name, size: s.size, price: p.price });
+                addItem(p.id, p.colors[s.color].name, s.size, s.qty);
+                track("added_to_bag", { product_id: p.id, product_name: p.name, colour: p.colors[s.color].name, size: s.size, quantity: s.qty || 1, price: p.price });
+                setQty(card, p, 1);
                 const original = "ADD TO BAG";
                 btn.textContent = "ADDED ✓";
                 btn.classList.add("added");
@@ -498,10 +518,11 @@
         }
 
         /* ---------- BAG ---------- */
-        function addItem(id, color, size) {
+        function addItem(id, color, size, qty) {
+            qty = Math.max(1, Math.min(MAX_QTY, Number(qty) || 1));
             const existing = bag.find(i => i.id === id && i.color === color && i.size === size);
-            if (existing) existing.quantity = Math.min(existing.quantity + 1, MAX_QTY);
-            else bag.push({ id, color, size, quantity: 1 });
+            if (existing) existing.quantity = Math.min(existing.quantity + qty, MAX_QTY);
+            else bag.push({ id, color, size, quantity: qty });
             renderCart();
             const badge = $("#cartBadge");
             badge.classList.remove("bump");
@@ -1435,6 +1456,14 @@
                                 ${p.sizes.map(s => `<button type="button" class="size-pill" data-action="size" data-size="${s}" aria-pressed="${s === sel.size}">${s}</button>`).join("")}
                             </div>
                         </div>
+                        <div class="option-row">
+                            <span class="option-label">Quantity</span>
+                            <div class="qty-stepper" role="group" aria-label="Quantity">
+                                <button type="button" data-action="qty-dec" aria-label="Decrease quantity" disabled>&minus;</button>
+                                <span class="qty-value" aria-live="polite">${sel.qty || 1}</span>
+                                <button type="button" data-action="qty-inc" aria-label="Increase quantity">+</button>
+                            </div>
+                        </div>
                     </div>
 
                     ${sizeInfoHtml(p)}
@@ -1448,7 +1477,7 @@
 
         /* ---------- PRODUCT CARDS (picture + price only) ---------- */
         // Cards show the background-free cutout of each colour (falls back to the original photo).
-        const IMG_VERSION = "20261204b"; // bump when product images change so browsers fetch the new files
+        const IMG_VERSION = "20261204c"; // bump when product images change so browsers fetch the new files
         const cutoutSrc = img => "cutouts/" + img.replace(/\.jpg$/, "") + ".webp?v=" + IMG_VERSION;
         function productCardHtml(p) {
             const first = p.colors ? p.colors[0] : null;

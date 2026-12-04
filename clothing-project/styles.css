@@ -970,3 +970,10 @@
 .category-group { scroll-margin-top: calc(var(--hdr, 64px) + 70px); }
 html { scroll-behavior: smooth; }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+
+/* Quantity stepper on the product page */
+.qty-stepper { display: inline-flex; align-items: center; border: 1px solid #171717; }
+.qty-stepper button { width: 44px; height: 44px; background: transparent; border: 0; font-size: 20px; line-height: 1; color: #171717; cursor: pointer; }
+.qty-stepper button:hover:not(:disabled) { background: #171717; color: #fff; }
+.qty-stepper button:disabled { opacity: .3; cursor: default; }
+.qty-stepper .qty-value { min-width: 48px; text-align: center; font-weight: 700; font-size: 15px; }
