@@ -42,15 +42,14 @@
             <div class="hero-dots" id="heroDots"></div>
         </section>
 
-        <nav class="product-nav" aria-label="Browse products">
-            <a href="#cat-henley">Henley</a>
-            <a href="#cat-trousers">Trousers</a>
-            <a href="#cat-collar-tees">Collar T-Shirt</a>
-            <a href="#cat-corporate-shirts">Corporate Shirts</a>
-            <a href="#cat-baggy-jeans">Jeans</a>
-        </nav>
-
         <section class="featured" id="featured">
+            <nav class="product-nav" aria-label="Browse products">
+                <a href="#cat-henley">Henley</a>
+                <a href="#cat-trousers">Trousers</a>
+                <a href="#cat-collar-tees">Collar T-Shirt</a>
+                <a href="#cat-corporate-shirts">Corporate Shirts</a>
+                <a href="#cat-baggy-jeans">Jeans</a>
+            </nav>
             <div class="section-heading">
                 <p class="eyebrow">DISTRICT 09 / THE COLLECTION</p>
                 <h2>SHOP THE COLLECTION</h2>
@@ -96,7 +95,7 @@
 
     <script src="store.js"></script>
 <script id="product-nav-spy">
-(function(){try{var links=[].slice.call(document.querySelectorAll('.product-nav a'));if(!links.length||!('IntersectionObserver' in window))return;
+(function(){try{var hd=document.querySelector('header');function setH(){if(hd)document.documentElement.style.setProperty('--hdr',hd.offsetHeight+'px');}setH();window.addEventListener('resize',setH);window.addEventListener('load',setH);var links=[].slice.call(document.querySelectorAll('.product-nav a'));if(!links.length||!('IntersectionObserver' in window))return;
 var map={};links.forEach(function(a){map[a.getAttribute('href').slice(1)]=a;});
 function set(id){links.forEach(function(a){a.removeAttribute('aria-current');});if(map[id])map[id].setAttribute('aria-current','true');}
 var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting)set(e.target.id);});},{rootMargin:'-30% 0px -60% 0px'});
