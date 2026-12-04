@@ -959,11 +959,14 @@
 .featured-card .card-sizes { margin: 4px 0 0; font-size: 11px; color: #77746d; letter-spacing: .02em; }
 
 /* Product category nav (home page, above SHOP THE COLLECTION) */
-.product-nav { display: flex; gap: 10px; justify-content: center; flex-wrap: nowrap; overflow-x: auto; padding: 18px 16px 4px; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
+.product-nav { display: flex; gap: clamp(22px, 4vw, 52px); justify-content: center; align-items: center; overflow-x: auto; margin: 28px auto 0; max-width: 980px; padding: 0 24px; border-top: 1px solid #cfccc2; border-bottom: 1px solid #cfccc2; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
 .product-nav::-webkit-scrollbar { display: none; }
-.product-nav a { flex: 0 0 auto; padding: 10px 18px; border: 1px solid #171717; color: #171717; text-decoration: none; font-size: 12px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; white-space: nowrap; background: transparent; transition: background .15s, color .15s; }
-.product-nav a:hover, .product-nav a:focus-visible { background: #171717; color: #fff; }
-@media (max-width: 640px) { .product-nav { justify-content: flex-start; } }
+.product-nav a { position: relative; flex: 0 0 auto; padding: 17px 0; color: #55524b; text-decoration: none; font-size: 11px; font-weight: 600; letter-spacing: .24em; text-transform: uppercase; white-space: nowrap; transition: color .2s; }
+.product-nav a::after { content: ""; position: absolute; left: 0; right: 0; bottom: -1px; height: 1px; background: #171717; transform: scaleX(0); transform-origin: left; transition: transform .25s ease; }
+.product-nav a:hover, .product-nav a:focus-visible { color: #171717; outline: none; }
+.product-nav a:hover::after, .product-nav a:focus-visible::after { transform: scaleX(1); }
+@media (max-width: 760px) { .product-nav { justify-content: flex-start; margin-left: 16px; margin-right: 16px; padding: 0 4px; } }
+@media (prefers-reduced-motion: reduce) { .product-nav a, .product-nav a::after { transition: none; } }
 .category-group { scroll-margin-top: 90px; }
 html { scroll-behavior: smooth; }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
