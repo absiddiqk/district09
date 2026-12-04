@@ -95,5 +95,12 @@
     <div id="siteFooter"></div>
 
     <script src="store.js"></script>
+<script id="product-nav-spy">
+(function(){try{var links=[].slice.call(document.querySelectorAll('.product-nav a'));if(!links.length||!('IntersectionObserver' in window))return;
+var map={};links.forEach(function(a){map[a.getAttribute('href').slice(1)]=a;});
+function set(id){links.forEach(function(a){a.removeAttribute('aria-current');});if(map[id])map[id].setAttribute('aria-current','true');}
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting)set(e.target.id);});},{rootMargin:'-30% 0px -60% 0px'});
+var tries=0,t=setInterval(function(){var found=0;Object.keys(map).forEach(function(id){var el=document.getElementById(id);if(el&&!el.__spy){el.__spy=1;io.observe(el);}if(el)found++;});if(++tries>20||found===links.length)clearInterval(t);},300);}catch(e){}})();
+</script>
 </body>
 </html>
