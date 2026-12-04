@@ -37,13 +37,13 @@ const CATALOG = {
     name: "D09 Plain Trouser",
     price: 30000,
     sizes: ["30", "32", "34", "36"],
-    colors: ["Black", "Grey", "Navy Blue", "White"],
+    colors: ["Black", "Brown", "Navy Blue", "White"],
   },
   "pinstripe-trouser": {
     name: "D09 Pinstripe Trouser",
     price: 40000,
     sizes: ["30", "32", "34", "36"],
-    colors: ["Black", "Grey", "Navy Blue", "White"],
+    colors: ["Black", "Brown", "Navy Blue", "White"],
   },
 };
 
