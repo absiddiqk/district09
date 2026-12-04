@@ -957,3 +957,13 @@
 
 /* Size range line on product cards */
 .featured-card .card-sizes { margin: 4px 0 0; font-size: 11px; color: #77746d; letter-spacing: .02em; }
+
+/* Product category nav (home page, above SHOP THE COLLECTION) */
+.product-nav { display: flex; gap: 10px; justify-content: center; flex-wrap: nowrap; overflow-x: auto; padding: 18px 16px 4px; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
+.product-nav::-webkit-scrollbar { display: none; }
+.product-nav a { flex: 0 0 auto; padding: 10px 18px; border: 1px solid #171717; color: #171717; text-decoration: none; font-size: 12px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; white-space: nowrap; background: transparent; transition: background .15s, color .15s; }
+.product-nav a:hover, .product-nav a:focus-visible { background: #171717; color: #fff; }
+@media (max-width: 640px) { .product-nav { justify-content: flex-start; } }
+.category-group { scroll-margin-top: 90px; }
+html { scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
