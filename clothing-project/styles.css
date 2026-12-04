@@ -954,3 +954,6 @@
 
 .registered-card{position:relative}
 .registered-x{position:absolute;top:8px;right:12px;background:none;border:0;font-size:28px;line-height:1;cursor:pointer;color:#171717;padding:6px 10px}
+
+/* Size range line on product cards */
+.featured-card .card-sizes { margin: 4px 0 0; font-size: 11px; color: #77746d; letter-spacing: .02em; }

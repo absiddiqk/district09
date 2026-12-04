@@ -1468,6 +1468,7 @@
                         <span class="featured-name">${esc(p.name)}</span>
                         <span class="featured-price">${priceHtml(p)}</span>
                     </div>
+                    <p class="card-sizes">${p.category === "trousers" ? "Waist sizes available: " + p.sizes[0] + " &ndash; " + p.sizes[p.sizes.length - 1] : "Sizes available: " + p.sizes[0] + " &ndash; " + p.sizes[p.sizes.length - 1]}</p>
                 </a>${swatches}
                 <a class="card-select" href="product.html?id=${encodeURIComponent(p.id)}" data-select-link>SELECT OPTIONS</a>
             </div>`;
