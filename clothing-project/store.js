@@ -67,7 +67,9 @@
             { id: "d09-collar-tees", category: "collar-tees", group: "collar-tees", status: "soon", name: "D09 Collar T-Shirt",
               tag: "COMING SOON", image: "collar_tee.jpg", note: "A new Collar T-Shirt collection is on the way.", waitlist: "GET DROP UPDATES" },
             { id: "d09-corporate-shirts", category: "corporate-shirts", group: "corporate-shirts", status: "soon", name: "D09 Corporate Shirts",
-              tag: "COMING SOON", image: "cooprate_shirt.jpg", note: "The new Corporate Shirt collection is on the way.", waitlist: "GET DROP UPDATES" }
+              tag: "COMING SOON", image: "cooprate_shirt.jpg", note: "The new Corporate Shirt collection is on the way.", waitlist: "GET DROP UPDATES" },
+            { id: "d09-baggy-jeans", category: "baggy-jeans", group: "baggy-jeans", status: "soon", name: "D09 Baggy Jeans",
+              tag: "COMING SOON", image: "baggy_jeans.jpg", note: "Baggy Jeans are on the way.", waitlist: "GET DROP UPDATES" }
         ];
         // Henley offer: ₦25,000 from 14 November 2026 to 1 January 2027 (West Africa Time). Keep in step with api/paystack/initialize.js.
         const OFFER_START = Date.parse("2026-11-14T00:00:00+01:00");
@@ -293,7 +295,8 @@
                 { id: "classic", category: "henley", title: "CLASSIC HENLEYS", note: "Choose long sleeve or short sleeve. Each style has the same easy-to-shop color and size options." },
                 { id: "trousers", category: "trousers", title: "CORPORATE TROUSERS", note: "Plain trousers ₦30,000, pinstripe trousers ₦40,000. Plain colors: Black, Grey, Navy Blue, and White. Pinstripe colors: Navy Blue, Grey, and White. Waist sizes 30, 32, 34 and 36." },
                 { id: "collar-tees", category: "collar-tees", title: "COLLAR T-SHIRT", note: "A new Collar T-Shirt collection is on the way. Sign up for updates when it arrives." },
-                { id: "corporate-shirts", category: "corporate-shirts", title: "CORPORATE SHIRTS", note: "A new Corporate Shirt collection is on the way. Sign up for updates when it arrives." }
+                { id: "corporate-shirts", category: "corporate-shirts", title: "CORPORATE SHIRTS", note: "A new Corporate Shirt collection is on the way. Sign up for updates when it arrives." },
+                { id: "baggy-jeans", category: "baggy-jeans", title: "BAGGY JEANS", note: "Baggy Jeans are on the way. Sign up for updates when they arrive." }
             ];
             $("#productSections").innerHTML = groups.map(group => `
                 <section class="product-group" data-group="${group.id}" data-category="${group.category}" aria-label="${group.title}">
@@ -1097,6 +1100,7 @@
                                 <li><a href="shop.html#cat-trousers">Trousers</a></li>
                                 <li><a href="shop.html#cat-collar-tees">Collar T-Shirt</a></li>
                                 <li><a href="shop.html#cat-corporate-shirts">Corporate Shirts</a></li>
+                                <li><a href="shop.html#cat-baggy-jeans">Baggy Jeans</a></li>
                             </ul>
                         </li>
                         <li><button type="button" data-open="sizeGuideModal" aria-haspopup="dialog">SIZE GUIDE</button></li>
@@ -1444,7 +1448,7 @@
 
         /* ---------- PRODUCT CARDS (picture + price only) ---------- */
         // Cards show the background-free cutout of each colour (falls back to the original photo).
-        const IMG_VERSION = "20261203b"; // bump when product images change so browsers fetch the new files
+        const IMG_VERSION = "20261204a"; // bump when product images change so browsers fetch the new files
         const cutoutSrc = img => "cutouts/" + img.replace(/\.jpg$/, "") + ".webp?v=" + IMG_VERSION;
         function productCardHtml(p) {
             const first = p.colors ? p.colors[0] : null;
@@ -1503,7 +1507,8 @@
             { key: "henley", label: "HENLEY" },
             { key: "trousers", label: "TROUSERS" },
             { key: "collar-tees", label: "COLLAR T-SHIRT" },
-            { key: "corporate-shirts", label: "CORPORATE SHIRTS" }
+            { key: "corporate-shirts", label: "CORPORATE SHIRTS" },
+            { key: "baggy-jeans", label: "BAGGY JEANS" }
         ];
         function groupedGridHtml() {
             const groups = CATEGORY_LABELS.map(c => {
