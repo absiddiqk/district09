@@ -36,18 +36,20 @@
             { name: "Burnt Orange", cls: "brown", key: "brown" },
             { name: "Navy Blue", cls: "navy", key: "navy" }
         ];
-        const SWATCH_HEX = { black: "#171717", white: "#ffffff", skyblue: "#8dafc0", brown: "#a4501f", trouserbrown: "#3b281e", darkgrey: "#38393c", navy: "#172b4d" };
+        const SWATCH_HEX = { black: "#171717", white: "#ffffff", skyblue: "#8dafc0", brown: "#a4501f", trouserbrown: "#3b281e", trousergrey: "#55565b", darkgrey: "#38393c", navy: "#172b4d" };
 
         const shadesFor = prefix => SHADES.map(s => ({ name: s.name, hex: SWATCH_HEX[s.key], img: `${prefix}_${s.key}.jpg` }));
         const plainTrouserColors = [
             { name: "Black", hex: SWATCH_HEX.black, img: "plain_blackpants.jpg", fit: "contain" },
             { name: "Brown", hex: SWATCH_HEX.trouserbrown, img: "plain_brownpants.jpg", fit: "contain" },
+            { name: "Grey", hex: SWATCH_HEX.trousergrey, img: "plain_greypants.jpg", fit: "contain" },
             { name: "Navy Blue", hex: SWATCH_HEX.navy, img: "plain_navybluepants.jpg", fit: "contain" },
             { name: "White", hex: SWATCH_HEX.white, img: "plain_whitepants.jpg", fit: "contain" }
         ];
         const stripedTrouserColors = [
             { name: "Black", hex: SWATCH_HEX.black, img: "stripped_pants.jpg", fit: "contain" },
             { name: "Brown", hex: SWATCH_HEX.trouserbrown, img: "striped_brownpants.jpg", fit: "contain" },
+            { name: "Grey", hex: SWATCH_HEX.trousergrey, img: "striped_greypants.jpg", fit: "contain" },
             { name: "Navy Blue", hex: SWATCH_HEX.navy, img: "striped_navybluepants.jpg", fit: "contain" },
             { name: "White", hex: SWATCH_HEX.white, img: "striped_whitepants.jpg", fit: "contain" }
         ];
@@ -301,7 +303,7 @@
         function renderProducts() {
             const groups = [
                 { id: "classic", category: "henley", title: "CLASSIC HENLEYS", note: "Choose long sleeve or short sleeve. Each style has the same easy-to-shop color and size options." },
-                { id: "trousers", category: "trousers", title: "CORPORATE TROUSERS", note: "Plain trousers ₦30,000, pinstripe trousers ₦40,000. Plain colors: Black, Brown, Navy Blue, and White. Pinstripe colors: Black, Brown, Navy Blue, and White. Waist sizes 30, 32, 34 and 36." },
+                { id: "trousers", category: "trousers", title: "CORPORATE TROUSERS", note: "Plain trousers ₦30,000, pinstripe trousers ₦40,000. Plain colors: Black, Brown, Grey, Navy Blue, and White. Pinstripe colors: Black, Brown, Grey, Navy Blue, and White. Waist sizes 30, 32, 34 and 36." },
                 { id: "collar-tees", category: "collar-tees", title: "COLLAR T-SHIRT", note: "A new Collar T-Shirt collection is on the way. Sign up for updates when it arrives." },
                 { id: "corporate-shirts", category: "corporate-shirts", title: "CORPORATE SHIRTS", note: "A new Corporate Shirt collection is on the way. Sign up for updates when it arrives." },
                 { id: "baggy-jeans", category: "baggy-jeans", title: "JEANS", note: "Jeans are on the way. Sign up for updates when they arrive." }
@@ -1477,7 +1479,7 @@
 
         /* ---------- PRODUCT CARDS (picture + price only) ---------- */
         // Cards show the background-free cutout of each colour (falls back to the original photo).
-        const IMG_VERSION = "20261204c"; // bump when product images change so browsers fetch the new files
+        const IMG_VERSION = "20261204d"; // bump when product images change so browsers fetch the new files
         const cutoutSrc = img => "cutouts/" + img.replace(/\.jpg$/, "") + ".webp?v=" + IMG_VERSION;
         function productCardHtml(p) {
             const first = p.colors ? p.colors[0] : null;
