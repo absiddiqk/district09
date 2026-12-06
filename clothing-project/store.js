@@ -57,9 +57,9 @@
 
         const PRODUCTS = [
             { id: "classic-henley", category: "henley", group: "classic", status: "available", name: "D09 Classic Henley — Long Sleeve",
-              tag: "CLASSIC / LONG SLEEVE", price: 28500, offerPrice: 25000, sizes: ["S", "M", "L", "XL", "2XL"], colors: shadesFor("plain") },
+              tag: "CLASSIC / LONG SLEEVE", price: 25000, sizes: ["S", "M", "L", "XL", "2XL"], colors: shadesFor("plain") },
             { id: "short-sleeve-henley", category: "henley", group: "classic", status: "available", name: "D09 Classic Henley — Short Sleeve",
-              tag: "CLASSIC / SHORT SLEEVE", price: 28500, offerPrice: 25000, sizes: ["S", "M", "L", "XL", "2XL"], colors: shadesFor("short_sleeve") },
+              tag: "CLASSIC / SHORT SLEEVE", price: 25000, sizes: ["S", "M", "L", "XL", "2XL"], colors: shadesFor("short_sleeve") },
             { id: "plain-trouser", category: "trousers", group: "trousers", status: "available", name: "D09 Plain Trouser",
               tag: "PLAIN TROUSER", price: 30000, sizes: trouserSizes, colors: plainTrouserColors,
               note: "Available in waist sizes 30, 32, 34 and 36." },
@@ -1085,10 +1085,6 @@
 
         /* ---------- SHARED PAGE PARTS (header, footer, pop-ups) ---------- */
         function injectChrome() {
-            const announcement = document.createElement("div");
-            announcement.className = "announcement";
-            announcement.innerHTML = "DISTRICT 09 &mdash; COMING SOON";
-
             const header = document.createElement("header");
             header.innerHTML = `
                 <nav aria-label="Main">
@@ -1174,7 +1170,7 @@
                 </div>`;
 
             const headerSlot = $("#siteHeader");
-            if (headerSlot) headerSlot.replaceWith(announcement, header, menuLayer);
+            if (headerSlot) headerSlot.replaceWith(header, menuLayer);
             const footerSlot = $("#siteFooter");
             if (footerSlot) footerSlot.replaceWith(footer);
         }
@@ -1201,16 +1197,6 @@
             const root = document.createElement("div");
             root.id = "modalRoot";
             root.innerHTML = `
-    <!-- COMING SOON -->
-    <div class="modal-overlay" id="comingSoonModal" role="dialog" aria-modal="true" aria-labelledby="comingSoonTitle">
-        <div class="modal-card coming-soon-card">
-            <button type="button" class="modal-close" data-close aria-label="Close and browse the page">&times;</button>
-            <p class="coming-soon-brand">DISTRICT 09 COLLECTION</p>
-            <h2 id="comingSoonTitle">COMING SOON</h2>
-            <p class="modal-note">Pre-order is now available, launching soon.</p>
-        </div>
-    </div>
-
     <!-- CONTACT US -->
     <div class="modal-overlay" id="contactModal" role="dialog" aria-modal="true" aria-labelledby="contactTitle">
         <div class="modal-card">
@@ -1479,7 +1465,7 @@
 
         /* ---------- PRODUCT CARDS (picture + price only) ---------- */
         // Cards show the background-free cutout of each colour (falls back to the original photo).
-        const IMG_VERSION = "20261204d"; // bump when product images change so browsers fetch the new files
+        const IMG_VERSION = "20261206a"; // bump when product images change so browsers fetch the new files
         const cutoutSrc = img => "cutouts/" + img.replace(/\.jpg$/, "") + ".webp?v=" + IMG_VERSION;
         function productCardHtml(p) {
             const first = p.colors ? p.colors[0] : null;
@@ -1726,16 +1712,6 @@
             const year = $("#year");
             if (year) year.textContent = new Date().getFullYear();
             updatePaymentModeNotice();
-            // "Coming soon" pop-up: once per visit, never over sign-in or tracking pages.
-            if (!/\/(account|track)\.html$/.test(location.pathname) && !/[?&](payment|reference)=/.test(location.search)) {
-                let seen = false;
-                try { seen = sessionStorage.getItem("d09_soon_seen") === "1"; } catch { /* storage blocked: show it */ }
-                if (!seen) {
-                    try { sessionStorage.setItem("d09_soon_seen", "1"); } catch { /* ignore */ }
-                    openModal("comingSoonModal");
-                }
-            }
-
             ["#productSections", "#shopSections", "#productPage"].forEach(sel => {
                 const el = $(sel);
                 if (el) el.addEventListener("click", onGridClick);

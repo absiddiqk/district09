@@ -1,22 +1,18 @@
 const crypto = require("node:crypto");
 
-// Henley offer window (West Africa Time). Keep in step with OFFER_START / OFFER_END in store.js.
-const OFFER_START = Date.parse("2026-11-14T00:00:00+01:00");
-const OFFER_END = Date.parse("2027-01-02T00:00:00+01:00");
-const offerActive = () => Date.now() >= OFFER_START && Date.now() < OFFER_END;
+// The launch-offer window is over: Henleys are a flat 25,000. offer_price is no longer used.
+const offerActive = () => false;
 
 const CATALOG = {
   "classic-henley": {
     name: "D09 Classic Henley",
-    price: 28500,
-    offer_price: 25000, // during the offer window (OFFER_START to OFFER_END)
+    price: 25000,
     sizes: ["S", "M", "L", "XL", "2XL"],
     colors: ["Black", "White", "Burnt Orange", "Navy Blue"],
   },
   "short-sleeve-henley": {
     name: "D09 Short Sleeve Henley",
-    price: 28500,
-    offer_price: 25000, // during the offer window (OFFER_START to OFFER_END)
+    price: 25000,
     sizes: ["S", "M", "L", "XL", "2XL"],
     colors: ["Black", "White", "Burnt Orange", "Navy Blue"],
   },
