@@ -35,6 +35,12 @@ const CATALOG = {
     sizes: ["30", "32", "34", "36"],
     colors: ["Black", "Brown", "Grey", "Navy Blue", "White"],
   },
+  "baggy-jeans": {
+    name: "D09 Jeans",
+    price: 45000,
+    sizes: ["32", "34", "36", "38", "40"],
+    colors: ["Black"],
+  },
   "pinstripe-trouser": {
     name: "D09 Pinstripe Trouser",
     price: 40000,

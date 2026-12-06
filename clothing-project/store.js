@@ -54,6 +54,8 @@
             { name: "White", hex: SWATCH_HEX.white, img: "striped_whitepants.jpg", fit: "contain" }
         ];
         const trouserSizes = ["30", "32", "34", "36"];
+        const jeansSizes = ["32", "34", "36", "38", "40"];
+        const isWaistSized = p => p.category === "trousers" || p.category === "baggy-jeans";
 
         const PRODUCTS = [
             { id: "classic-henley", category: "henley", group: "classic", status: "available", name: "D09 Classic Henley — Long Sleeve",
@@ -70,8 +72,9 @@
               tag: "COMING SOON", image: "collar_tee.jpg", note: "A new Collar T-Shirt collection is on the way.", waitlist: "GET DROP UPDATES" },
             { id: "d09-corporate-shirts", category: "corporate-shirts", group: "corporate-shirts", status: "soon", name: "D09 Corporate Shirts",
               tag: "COMING SOON", image: "cooprate_shirt.jpg", note: "The new Corporate Shirt collection is on the way.", waitlist: "GET DROP UPDATES" },
-            { id: "d09-baggy-jeans", category: "baggy-jeans", group: "baggy-jeans", status: "soon", name: "D09 Jeans",
-              tag: "COMING SOON", image: "baggy_jeans.jpg", note: "Jeans are on the way.", waitlist: "GET DROP UPDATES" }
+            { id: "baggy-jeans", category: "baggy-jeans", group: "baggy-jeans", status: "available", name: "D09 Jeans",
+              tag: "JEANS", price: 45000, sizes: jeansSizes, colors: [{ name: "Black", hex: SWATCH_HEX.black, img: "baggy_jeans.jpg", fit: "cover" }],
+              note: "Fitted waist, baggy width. Available in waist sizes 32, 34, 36, 38 and 40. Suggested for heights 5'5\" to 6'3\" (see the size guide for the height reference by waist)." }
         ];
         // Henley offer: ₦25,000 from 14 November 2026 to 1 January 2027 (West Africa Time). Keep in step with api/paystack/initialize.js.
         const OFFER_START = Date.parse("2026-11-14T00:00:00+01:00");
@@ -306,7 +309,7 @@
                 { id: "trousers", category: "trousers", title: "CORPORATE TROUSERS", note: "Plain trousers ₦30,000, pinstripe trousers ₦40,000. Plain colors: Black, Brown, Grey, Navy Blue, and White. Pinstripe colors: Black, Brown, Grey, Navy Blue, and White. Waist sizes 30, 32, 34 and 36." },
                 { id: "collar-tees", category: "collar-tees", title: "COLLAR T-SHIRT", note: "A new Collar T-Shirt collection is on the way. Sign up for updates when it arrives." },
                 { id: "corporate-shirts", category: "corporate-shirts", title: "CORPORATE SHIRTS", note: "A new Corporate Shirt collection is on the way. Sign up for updates when it arrives." },
-                { id: "baggy-jeans", category: "baggy-jeans", title: "JEANS", note: "Jeans are on the way. Sign up for updates when they arrive." }
+                { id: "baggy-jeans", category: "baggy-jeans", title: "JEANS", note: "Fitted waist, baggy width. ₦45,000, in waist sizes 32 to 40." }
             ];
             $("#productSections").innerHTML = groups.map(group => `
                 <section class="product-group" data-group="${group.id}" data-category="${group.category}" aria-label="${group.title}">
@@ -1242,6 +1245,19 @@
                 </tbody>
             </table>
 
+            <h3 class="modal-subhead">3. Jeans (fitted waist, baggy width)</h3>
+            <p class="modal-note">Universal height reference for the Jeans, by waist size. Heights are a guide; pick the waist you normally wear.</p>
+            <table class="size-table">
+                <thead><tr><th scope="col">Waist Size</th><th scope="col">Waist</th><th scope="col">Suggested height</th></tr></thead>
+                <tbody>
+                    <tr><th scope="row">32</th><td>32"</td><td>5'5" &ndash; 5'10"</td></tr>
+                    <tr><th scope="row">34</th><td>34"</td><td>5'7" &ndash; 6'0"</td></tr>
+                    <tr><th scope="row">36</th><td>36"</td><td>5'8" &ndash; 6'1"</td></tr>
+                    <tr><th scope="row">38</th><td>38"</td><td>5'9" &ndash; 6'2"</td></tr>
+                    <tr><th scope="row">40</th><td>40"</td><td>5'10" &ndash; 6'3"</td></tr>
+                </tbody>
+            </table>
+
             <button type="button" class="button button-block" data-close>GOT IT, CONTINUE SHOPPING</button>
         </div>
     </div>
@@ -1396,7 +1412,7 @@
 
         /* ---------- SHOP ALL PAGE (one section per product) ---------- */
         function sizeInfoHtml(p) {
-            return `<p class="product-note">Available in ${p.category === "trousers" ? "waist " : ""}sizes ${esc(p.sizes.join(", "))}. Open the size guide for full measurements.</p>`;
+            return `<p class="product-note">Available in ${isWaistSized(p) ? "waist " : ""}sizes ${esc(p.sizes.join(", "))}. Open the size guide for full measurements.</p>`;
         }
 
         function renderShopProduct(p) {
@@ -1439,8 +1455,8 @@
                             </div>
                         </div>
                         <div class="option-row">
-                            <span class="option-label">${p.category === "trousers" ? "Waist" : "Size"}: <b class="current-size">${esc(sel.size)}</b></span>
-                            <div class="size-pills" role="group" aria-label="${esc(p.name)} ${p.category === "trousers" ? "waist size" : "size"}">
+                            <span class="option-label">${isWaistSized(p) ? "Waist" : "Size"}: <b class="current-size">${esc(sel.size)}</b></span>
+                            <div class="size-pills" role="group" aria-label="${esc(p.name)} ${isWaistSized(p) ? "waist size" : "size"}">
                                 ${p.sizes.map(s => `<button type="button" class="size-pill" data-action="size" data-size="${s}" aria-pressed="${s === sel.size}">${s}</button>`).join("")}
                             </div>
                         </div>
@@ -1465,7 +1481,7 @@
 
         /* ---------- PRODUCT CARDS (picture + price only) ---------- */
         // Cards show the background-free cutout of each colour (falls back to the original photo).
-        const IMG_VERSION = "20261206a"; // bump when product images change so browsers fetch the new files
+        const IMG_VERSION = "20261206b"; // bump when product images change so browsers fetch the new files
         const cutoutSrc = img => "cutouts/" + img.replace(/\.jpg$/, "") + ".webp?v=" + IMG_VERSION;
         function productCardHtml(p) {
             const first = p.colors ? p.colors[0] : null;
@@ -1489,7 +1505,7 @@
                         <span class="featured-name">${esc(p.name)}</span>
                         <span class="featured-price">${priceHtml(p)}</span>
                     </div>
-                    <p class="card-sizes">${p.category === "trousers" ? "Waist sizes available: " + p.sizes[0] + " &ndash; " + p.sizes[p.sizes.length - 1] : "Sizes available: " + p.sizes[0] + " &ndash; " + p.sizes[p.sizes.length - 1]}</p>
+                    <p class="card-sizes">${isWaistSized(p) ? "Waist sizes available: " + p.sizes[0] + " &ndash; " + p.sizes[p.sizes.length - 1] : "Sizes available: " + p.sizes[0] + " &ndash; " + p.sizes[p.sizes.length - 1]}</p>
                 </a>${swatches}
                 <a class="card-select" href="product.html?id=${encodeURIComponent(p.id)}" data-select-link>SELECT OPTIONS</a>
             </div>`;
