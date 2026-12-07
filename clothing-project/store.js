@@ -58,16 +58,18 @@
         const isWaistSized = p => p.category === "trousers" || p.category === "baggy-jeans";
 
         const PRODUCTS = [
-            { id: "classic-henley", category: "henley", group: "classic", status: "available", name: "D09 Classic Henley — Long Sleeve",
-              tag: "CLASSIC / LONG SLEEVE", price: 25000, sizes: ["S", "M", "L", "XL", "2XL"], colors: shadesFor("plain") },
-            { id: "short-sleeve-henley", category: "henley", group: "classic", status: "available", name: "D09 Classic Henley — Short Sleeve",
-              tag: "CLASSIC / SHORT SLEEVE", price: 25000, sizes: ["S", "M", "L", "XL", "2XL"], colors: shadesFor("short_sleeve") },
+            { id: "classic-henley", category: "henley", group: "classic", status: "soon", soldOut: true, name: "D09 Classic Henley — Long Sleeve",
+              tag: "SOLD OUT", price: 25000, sizes: ["S", "M", "L", "XL", "2XL"], colors: shadesFor("plain"),
+              note: "Sold out for now. Coming soon.", waitlist: "NOTIFY ME WHEN BACK" },
+            { id: "short-sleeve-henley", category: "henley", group: "classic", status: "soon", soldOut: true, name: "D09 Classic Henley — Short Sleeve",
+              tag: "SOLD OUT", price: 25000, sizes: ["S", "M", "L", "XL", "2XL"], colors: shadesFor("short_sleeve"),
+              note: "Sold out for now. Coming soon.", waitlist: "NOTIFY ME WHEN BACK" },
             { id: "plain-trouser", category: "trousers", group: "trousers", status: "available", name: "D09 Plain Trouser",
               tag: "PLAIN TROUSER", price: 30000, sizes: trouserSizes, colors: plainTrouserColors,
               note: "Available in waist sizes 30, 32, 34 and 36." },
-            { id: "pinstripe-trouser", category: "trousers", group: "trousers", status: "available", name: "D09 Pinstripe Trouser",
-              tag: "PINSTRIPE TROUSER", price: 40000, sizes: trouserSizes, colors: stripedTrouserColors,
-              note: "Available in waist sizes 30, 32, 34 and 36." },
+            { id: "pinstripe-trouser", category: "trousers", group: "trousers", status: "soon", soldOut: true, name: "D09 Pinstripe Trouser",
+              tag: "SOLD OUT", price: 40000, sizes: trouserSizes, colors: stripedTrouserColors,
+              note: "Sold out for now. Coming soon.", waitlist: "NOTIFY ME WHEN BACK" },
             { id: "baggy-jeans", category: "baggy-jeans", group: "baggy-jeans", status: "available", name: "D09 Jeans",
               tag: "JEANS", price: 45000, sizes: jeansSizes, colors: [{ name: "Black", hex: SWATCH_HEX.black, img: "baggy_jeans.jpg", fit: "cover" }],
               note: "Fitted waist, baggy width. Available in waist sizes 32, 34, 36, 38 and 40. Suggested for heights 5'5\" to 6'3\" (see the size guide for the height reference by waist)." },
@@ -198,7 +200,7 @@
                 return `
                 <article class="product-card price-pending-card coming-soon-card" data-category="${p.category}" data-id="${p.id}">
                     <div class="image-container">${imgTag(p.colors[0].img, `${p.name} in ${p.colors[0].name}`)}<div class="coming-soon-badge">PRICE TBC</div></div>
-                    <span class="tag tag-soon">${esc(p.tag)}</span>
+                    <span class="tag ${p.soldOut ? "tag-sold-out" : "tag-soon"}">${esc(p.tag)}</span>
                     <div class="product-meta-header">
                         <h3 class="product-title">${esc(p.name)}</h3>
                         <span class="price price-muted">PRICE TBC</span>
@@ -224,11 +226,11 @@
 
             if (p.status === "soon") {
                 return `
-                <article class="product-card coming-soon-card is-preview-blurred" data-category="${p.category}">
+                <article class="product-card coming-soon-card${p.soldOut ? "" : " is-preview-blurred"}" data-category="${p.category}">
                     <div class="image-container${p.images ? " has-image-pair" : ""}">${p.images
                         ? `<div class="coming-soon-image-pair">${p.images.map((image, index) => imgTag(image, `${p.name} preview ${index + 1} — coming soon`)).join("")}</div>`
-                        : imgTag(p.image, p.name + " — coming soon")}<div class="coming-soon-badge">COMING SOON</div></div>
-                    <span class="tag tag-soon">${esc(p.tag)}</span>
+                        : imgTag(p.image, p.name + " — coming soon")}<div class="coming-soon-badge">${p.soldOut ? "SOLD OUT · COMING SOON" : "COMING SOON"}</div></div>
+                    <span class="tag ${p.soldOut ? "tag-sold-out" : "tag-soon"}">${esc(p.tag)}</span>
                     <div class="product-meta-header">
                         <h3 class="product-title">${esc(p.name)}</h3>
                         <span class="price price-muted">PREVIEW</span>
@@ -1417,14 +1419,15 @@
 
         function renderShopProduct(p) {
             if (p.status !== "available") {
+                const first = p.colors ? p.colors[0] : null;
                 const image = p.image || (p.images && p.images[0]) || (p.colors && p.colors[0].img);
                 return `
-                <article class="shop-product product-card coming-soon-card is-preview-blurred" id="${p.id}" data-category="${p.category}" aria-label="${esc(p.name)}">
+                <article class="shop-product product-card coming-soon-card${p.soldOut ? "" : " is-preview-blurred"}" id="${p.id}" data-category="${p.category}" aria-label="${esc(p.name)}">
                     <div class="shop-product-media">
-                        <div class="image-container">${imgTag(image, p.name + " — coming soon")}<div class="coming-soon-badge">COMING SOON</div></div>
+                        <div class="image-container">${imgTag(image, p.name + " — coming soon", first && first.fit)}<div class="coming-soon-badge">${p.soldOut ? "SOLD OUT · COMING SOON" : "COMING SOON"}</div></div>
                     </div>
                     <div class="shop-product-info">
-                        <span class="tag tag-soon">${esc(p.tag)}</span>
+                        <span class="tag ${p.soldOut ? "tag-sold-out" : "tag-soon"}">${esc(p.tag)}</span>
                         <h2 class="shop-product-title">${esc(p.name)}</h2>
                         <p class="product-note">${esc(p.note || "")}</p>
                         <button type="button" class="notify-button" data-action="notify" data-name="${esc(p.notifyName || p.name)}">${esc(p.waitlist || "GET DROP UPDATES")}</button>
@@ -1481,15 +1484,15 @@
 
         /* ---------- PRODUCT CARDS (picture + price only) ---------- */
         // Cards show the background-free cutout of each colour (falls back to the original photo).
-        const IMG_VERSION = "20261207a"; // bump when product images change so browsers fetch the new files
+        const IMG_VERSION = "20261207b"; // bump when product images change so browsers fetch the new files
         const cutoutSrc = img => "cutouts/" + img.replace(/\.jpg$/, "") + ".webp?v=" + IMG_VERSION;
         function productCardHtml(p) {
             const first = p.colors ? p.colors[0] : null;
             const image = (first && first.img) || p.image || (p.images && p.images[0]);
             if (p.status !== "available") {
                 return `
-                <div class="featured-card is-soon${p.unblurred ? " is-clear" : ""}" aria-label="${esc(p.name)}, coming soon">
-                    <div class="image-container">${imgTag(image, p.name + " — coming soon")}<div class="coming-soon-badge">COMING SOON</div></div>
+                <div class="featured-card is-soon${p.unblurred || p.soldOut ? " is-clear" : ""}" aria-label="${esc(p.name)}, coming soon">
+                    <div class="image-container">${imgTag(image, p.name + " — coming soon", first && first.fit)}<div class="coming-soon-badge">${p.soldOut ? "SOLD OUT · COMING SOON" : "COMING SOON"}</div></div>
                     <div class="featured-meta"><span class="featured-name">${esc(p.name)}</span></div>
                 </div>`;
             }

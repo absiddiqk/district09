@@ -3,6 +3,9 @@ const crypto = require("node:crypto");
 // The launch-offer window is over: Henleys are a flat 25,000. offer_price is no longer used.
 const offerActive = () => false;
 
+// Sold out for now (shown as "coming soon" on the site). Remove an id to sell it again.
+const SOLD_OUT = new Set(["classic-henley", "short-sleeve-henley", "pinstripe-trouser"]);
+
 const CATALOG = {
   "classic-henley": {
     name: "D09 Classic Henley",
@@ -205,6 +208,7 @@ module.exports = async (req, res) => {
 
       if (
         !product ||
+        SOLD_OUT.has(item.id) ||
         !product.sizes.includes(item.size) ||
         !product.colors.includes(item.color) ||
         !Number.isInteger(quantity) ||
