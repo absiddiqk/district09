@@ -1418,11 +1418,12 @@
         function renderShopProduct(p) {
             if (p.status !== "available") {
                 const first = p.colors ? p.colors[0] : null;
+                const cut = !!(p.soldOut && first && first.fit === "contain");
                 const image = p.image || (p.images && p.images[0]) || (p.colors && p.colors[0].img);
                 return `
                 <article class="shop-product product-card coming-soon-card${p.soldOut ? "" : " is-preview-blurred"}" id="${p.id}" data-category="${p.category}" aria-label="${esc(p.name)}">
                     <div class="shop-product-media">
-                        <div class="image-container">${imgTag(image, p.name + " — coming soon", first && first.fit)}<div class="coming-soon-badge">${p.soldOut ? "SOLD OUT · COMING SOON" : "COMING SOON"}</div></div>
+                        <div class="image-container${cut ? " card-cutout" : ""}">${cut ? soldCutoutImg(first, p.name + " — sold out") : imgTag(image, p.name + " — coming soon", first && first.fit)}<div class="coming-soon-badge">${p.soldOut ? "SOLD OUT · COMING SOON" : "COMING SOON"}</div></div>
                     </div>
                     <div class="shop-product-info">
                         <span class="tag ${p.soldOut ? "tag-sold-out" : "tag-soon"}">${esc(p.tag)}</span>
@@ -1483,14 +1484,16 @@
         /* ---------- PRODUCT CARDS (picture + price only) ---------- */
         // Cards show the background-free cutout of each colour (falls back to the original photo).
         const IMG_VERSION = "20261207b"; // bump when product images change so browsers fetch the new files
+        const soldCutoutImg = (c, alt) => `<img src="${esc(cutoutSrc(c.img))}" alt="${esc(alt)}" class="product-image" style="object-fit:contain" loading="lazy" width="600" height="800" data-fallback="${esc(c.img)}" onerror="this.onerror=null;this.src=this.dataset.fallback">`;
         const cutoutSrc = img => "cutouts/" + img.replace(/\.jpg$/, "") + ".webp?v=" + IMG_VERSION;
         function productCardHtml(p) {
             const first = p.colors ? p.colors[0] : null;
             const image = (first && first.img) || p.image || (p.images && p.images[0]);
             if (p.status !== "available") {
+                const cut = !!(p.soldOut && first && first.fit === "contain");
                 return `
                 <div class="featured-card is-soon${p.unblurred || p.soldOut ? " is-clear" : ""}" aria-label="${esc(p.name)}, coming soon">
-                    <div class="image-container">${imgTag(image, p.name + " — coming soon", first && first.fit)}<div class="coming-soon-badge">${p.soldOut ? "SOLD OUT · COMING SOON" : "COMING SOON"}</div></div>
+                    <div class="image-container${cut ? " card-cutout" : ""}">${cut ? soldCutoutImg(first, p.name + " — sold out") : imgTag(image, p.name + " — coming soon", first && first.fit)}<div class="coming-soon-badge">${p.soldOut ? "SOLD OUT · COMING SOON" : "COMING SOON"}</div></div>
                     <div class="featured-meta"><span class="featured-name">${esc(p.name)}</span></div>
                 </div>`;
             }
