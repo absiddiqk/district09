@@ -4,7 +4,7 @@ const crypto = require("node:crypto");
 const offerActive = () => false;
 
 // Sold out for now (shown as "coming soon" on the site). Remove an id to sell it again.
-const SOLD_OUT = new Set(["baggy-jeans", "pinstripe-trouser"]);
+const SOLD_OUT = new Set(["baggy-jeans"]);
 
 const CATALOG = {
   "classic-henley": {
@@ -48,7 +48,7 @@ const CATALOG = {
     name: "D09 Pinstripe Trouser",
     price: 40000,
     sizes: ["30", "32", "34", "36"],
-    colors: ["Black", "Brown", "Grey", "Navy Blue", "White"],
+    colors: ["Black", "Navy Blue"],
   },
 };
 

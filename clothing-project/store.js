@@ -48,10 +48,7 @@
         ];
         const stripedTrouserColors = [
             { name: "Black", hex: SWATCH_HEX.black, img: "stripped_pants.jpg", fit: "contain" },
-            { name: "Brown", hex: SWATCH_HEX.trouserbrown, img: "striped_brownpants.jpg", fit: "contain" },
-            { name: "Grey", hex: SWATCH_HEX.trousergrey, img: "striped_greypants.jpg", fit: "contain" },
-            { name: "Navy Blue", hex: SWATCH_HEX.navy, img: "striped_navybluepants.jpg", fit: "contain" },
-            { name: "White", hex: SWATCH_HEX.white, img: "striped_whitepants.jpg", fit: "contain" }
+            { name: "Navy Blue", hex: SWATCH_HEX.navy, img: "striped_navybluepants.jpg", fit: "contain" }
         ];
         const trouserSizes = ["30", "32", "34", "36"];
         const jeansSizes = ["32", "34", "36", "38", "40"];
@@ -65,9 +62,9 @@
             { id: "plain-trouser", category: "trousers", group: "trousers", status: "available", name: "D09 Plain Trouser",
               tag: "PLAIN TROUSER", price: 30000, sizes: trouserSizes, colors: plainTrouserColors,
               note: "Available in waist sizes 30, 32, 34 and 36." },
-            { id: "pinstripe-trouser", category: "trousers", group: "trousers", status: "soon", soldOut: true, name: "D09 Pinstripe Trouser",
-              tag: "SOLD OUT", price: 40000, sizes: trouserSizes, colors: stripedTrouserColors,
-              note: "Sold out for now. Coming soon.", waitlist: "NOTIFY ME WHEN BACK" },
+            { id: "pinstripe-trouser", category: "trousers", group: "trousers", status: "available", name: "D09 Pinstripe Trouser",
+              tag: "PINSTRIPE TROUSER", price: 40000, sizes: trouserSizes, colors: stripedTrouserColors,
+              note: "Available in black and navy blue, waist sizes 30, 32, 34 and 36. More colours coming soon." },
             { id: "baggy-jeans", category: "baggy-jeans", group: "baggy-jeans", status: "soon", soldOut: true, name: "D09 Jeans",
               tag: "SOLD OUT", waitlist: "NOTIFY ME WHEN BACK", price: 45000, sizes: jeansSizes, colors: [{ name: "Black", hex: SWATCH_HEX.black, img: "baggy_jeans.jpg", fit: "cover" }],
               note: "Fitted waist, baggy width. Available in waist sizes 32, 34, 36, 38 and 40. Suggested for heights 5'5\" to 6'3\" (see the size guide for the height reference by waist). Sold out for now. Coming soon." },
@@ -1483,7 +1480,7 @@
 
         /* ---------- PRODUCT CARDS (picture + price only) ---------- */
         // Cards show the background-free cutout of each colour (falls back to the original photo).
-        const IMG_VERSION = "20261207b"; // bump when product images change so browsers fetch the new files
+        const IMG_VERSION = "20261207c"; // bump when product images change so browsers fetch the new files
         const soldCutoutImg = (c, alt) => `<img src="${esc(cutoutSrc(c.img))}" alt="${esc(alt)}" class="product-image" style="object-fit:contain" loading="lazy" width="600" height="800" data-fallback="${esc(c.img)}" onerror="this.onerror=null;this.src=this.dataset.fallback">`;
         const cutoutSrc = img => "cutouts/" + img.replace(/\.jpg$/, "") + ".webp?v=" + IMG_VERSION;
         function productCardHtml(p) {
