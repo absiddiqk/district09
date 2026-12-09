@@ -1484,7 +1484,7 @@
 
         /* ---------- PRODUCT CARDS (picture + price only) ---------- */
         // Cards show the background-free cutout of each colour (falls back to the original photo).
-        const IMG_VERSION = "20261209a"; // bump when product images change so browsers fetch the new files
+        const IMG_VERSION = "20261209b"; // bump when product images change so browsers fetch the new files
         const soldCutoutImg = (c, alt) => `<img src="${esc(cutoutSrc(c.img))}" alt="${esc(alt)}" class="product-image" style="object-fit:contain" loading="lazy" width="600" height="800" data-fallback="${esc(c.img)}" onerror="this.onerror=null;this.src=this.dataset.fallback">`;
         const cutoutSrc = img => "cutouts/" + img.replace(/\.jpg$/, "") + ".webp?v=" + IMG_VERSION;
         function productCardHtml(p) {
