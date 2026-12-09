@@ -986,23 +986,15 @@ html { scroll-behavior: smooth; }
 }
 
 @media (hover: none) and (pointer: coarse) {
-  .image-container { position: relative; }
-  .swipe-hint {
-    position: absolute; left: 50%; bottom: 10px; transform: translateX(-50%);
-    display: inline-flex; align-items: center; gap: 8px;
-    padding: 4px 10px; border-radius: 999px;
-    background: rgba(17, 17, 17, 0.62); color: #fff;
-    font-size: 11px; font-weight: 700; letter-spacing: 0.04em; line-height: 1.4;
-    pointer-events: none; z-index: 2; white-space: nowrap;
+  .image-container { position: relative; overflow: hidden; }
+  .image-container .product-image { will-change: transform, opacity; }
+  .swipe-bar {
+    position: absolute; left: 50%; bottom: 12px; transform: translateX(-50%);
+    display: flex; gap: 5px; pointer-events: none; z-index: 2;
   }
-  .swipe-hint i { font-style: normal; font-size: 15px; line-height: 1; opacity: 0.85; }
-  .product-image.swipe-in-right { animation: d09SwipeInRight 0.32s ease-out; }
-  .product-image.swipe-in-left { animation: d09SwipeInLeft 0.32s ease-out; }
-  .product-image.swipe-nudge { animation: d09SwipeNudge 1.3s ease-in-out 1; }
-}
-@keyframes d09SwipeInRight { from { transform: translateX(28%); opacity: 0; } to { transform: none; opacity: 1; } }
-@keyframes d09SwipeInLeft { from { transform: translateX(-28%); opacity: 0; } to { transform: none; opacity: 1; } }
-@keyframes d09SwipeNudge { 0%,100% { transform: none; } 25% { transform: translateX(-16px); } 50% { transform: none; } 70% { transform: translateX(-8px); } }
-@media (prefers-reduced-motion: reduce) {
-  .product-image.swipe-in-right, .product-image.swipe-in-left, .product-image.swipe-nudge { animation: none; }
+  .swipe-bar i {
+    display: block; width: 14px; height: 2px; border-radius: 2px;
+    background: rgba(17, 17, 17, 0.18); transition: width .35s ease, background-color .35s ease;
+  }
+  .swipe-bar i.on { width: 26px; background: rgba(17, 17, 17, 0.75); }
 }

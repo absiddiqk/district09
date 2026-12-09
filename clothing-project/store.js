@@ -1514,82 +1514,88 @@
             </div>`;
         }
 
-        // Phones: swipe left/right on a product picture to move through its colours.
+        // Phones: drag a product picture left/right to move through its colours.
         (function () {
-            let sx = 0, sy = 0, box = null, swiped = false;
+            const touch = window.matchMedia && window.matchMedia("(hover: none) and (pointer: coarse)").matches;
+            if (!touch) return;
+            const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+            const EASE = "cubic-bezier(.22,.61,.36,1)";
+            let sx = 0, sy = 0, dx = 0, box = null, img = null, list = [], mode = "", swiped = false, busy = false;
             const swatchesFor = el => {
                 for (let n = el; n && n !== document.body; n = n.parentElement) {
-                    const list = n.querySelectorAll("[data-card-color], .swatch[data-action='color']");
-                    if (list.length > 1) return [...list];
+                    const l = n.querySelectorAll("[data-card-color], .swatch[data-action='color']");
+                    if (l.length > 1) return [...l];
                 }
                 return [];
             };
+            const current = l => Math.max(0, l.findIndex(b => b.getAttribute("aria-pressed") === "true"));
+            const paintBar = el => {
+                const bar = el.querySelector(".swipe-bar"); if (!bar) return;
+                const l = swatchesFor(el), cur = current(l);
+                [...bar.children].forEach((seg, i) => seg.classList.toggle("on", i === cur));
+            };
+            const setT = (el, t, o, tr) => { el.style.transition = tr || "none"; el.style.transform = t; el.style.opacity = o; };
+
             document.addEventListener("touchstart", e => {
-                if (e.touches.length !== 1) { box = null; return; }
+                if (busy || e.touches.length !== 1) { box = null; return; }
                 box = e.target.closest(".image-container");
-                if (!box) return;
-                sx = e.touches[0].clientX; sy = e.touches[0].clientY;
+                if (!box || box.closest(".is-soon, .coming-soon-card")) { box = null; return; }
+                list = swatchesFor(box);
+                img = box.querySelector(".product-image");
+                if (list.length < 2 || !img) { box = null; return; }
+                sx = e.touches[0].clientX; sy = e.touches[0].clientY; dx = 0; mode = "";
             }, { passive: true });
-            document.addEventListener("touchend", e => {
+
+            document.addEventListener("touchmove", e => {
                 if (!box) return;
-                const t = e.changedTouches[0];
-                const dx = t.clientX - sx, dy = t.clientY - sy;
-                const el = box; box = null;
-                if (Math.abs(dx) < 40 || Math.abs(dx) < Math.abs(dy) * 1.5) return;
-                const list = swatchesFor(el);
-                if (list.length < 2) return;
-                let cur = list.findIndex(b => b.getAttribute("aria-pressed") === "true");
-                if (cur < 0) cur = 0;
-                const next = (cur + (dx < 0 ? 1 : -1) + list.length) % list.length;
-                swiped = true; setTimeout(() => { swiped = false; }, 400);
-                list[next].click();
-                const img = el.querySelector(".product-image");
-                if (img) {
-                    img.classList.remove("swipe-in-left", "swipe-in-right"); void img.offsetWidth;
-                    img.classList.add(dx < 0 ? "swipe-in-right" : "swipe-in-left");
-                }
+                const t = e.touches[0]; dx = t.clientX - sx; const dy = t.clientY - sy;
+                if (!mode) { if (Math.abs(dx) > 8 || Math.abs(dy) > 8) mode = Math.abs(dx) > Math.abs(dy) ? "x" : "y"; }
+                if (mode !== "x") return;
+                const w = box.clientWidth || 300, p = Math.max(-1, Math.min(1, dx / w));
+                setT(img, `translateX(${dx * 0.55}px) scale(${1 - Math.abs(p) * 0.05})`, String(1 - Math.abs(p) * 0.45));
             }, { passive: true });
-            // Touch screens: a "‹ 1 / 3 ›" counter on pictures with several colours, and a one-time nudge.
-            const touch = window.matchMedia && window.matchMedia("(hover: none) and (pointer: coarse)").matches;
-            const updateHint = box => {
-                const hint = box.querySelector(".swipe-hint");
-                const list = swatchesFor(box);
-                if (!hint || list.length < 2) return;
-                let cur = list.findIndex(b => b.getAttribute("aria-pressed") === "true");
-                hint.querySelector("b").textContent = `${(cur < 0 ? 0 : cur) + 1} / ${list.length}`;
-            };
-            let nudged = false;
-            const nudgeObserver = "IntersectionObserver" in window ? new IntersectionObserver(entries => {
-                entries.forEach(en => {
-                    if (nudged || !en.isIntersecting) return;
-                    nudged = true; nudgeObserver.disconnect();
-                    try { if (sessionStorage.getItem("d09_swipe_nudged")) return; sessionStorage.setItem("d09_swipe_nudged", "1"); } catch (_) {}
-                    const img = en.target.querySelector(".product-image");
-                    if (img) setTimeout(() => img.classList.add("swipe-nudge"), 400);
-                });
-            }, { threshold: 0.7 }) : null;
-            const addHints = () => {
-                if (!touch) return;
-                document.querySelectorAll(".image-container").forEach(box => {
-                    if (box.querySelector(".swipe-hint") || box.closest(".is-soon, .coming-soon-card")) return;
-                    if (swatchesFor(box).length < 2) return;
-                    const hint = document.createElement("span");
-                    hint.className = "swipe-hint"; hint.setAttribute("aria-hidden", "true");
-                    hint.innerHTML = "<i>&lsaquo;</i><b></b><i>&rsaquo;</i>";
-                    box.appendChild(hint); updateHint(box);
-                    if (nudgeObserver && !nudged) nudgeObserver.observe(box);
+
+            document.addEventListener("touchend", () => {
+                if (!box) return;
+                const el = box, pic = img, l = list, d = dx, m = mode; box = null;
+                if (m !== "x") return;
+                if (Math.abs(d) < 45) { setT(pic, "none", "1", `transform .35s ${EASE}, opacity .35s ${EASE}`); return; }
+                swiped = true; setTimeout(() => { swiped = false; }, 450);
+                const dir = d < 0 ? 1 : -1;
+                const next = (current(l) + dir + l.length) % l.length;
+                if (reduce) { l[next].click(); setT(pic, "none", "1"); paintBar(el); return; }
+                busy = true;
+                setT(pic, `translateX(${-dir * 38}%) scale(.94)`, "0", `transform .2s ease-in, opacity .2s ease-in`);
+                setTimeout(() => {
+                    l[next].click(); paintBar(el);
+                    setT(pic, `translateX(${dir * 22}%) scale(.96)`, "0");
+                    requestAnimationFrame(() => requestAnimationFrame(() => {
+                        setT(pic, "none", "1", `transform .45s ${EASE}, opacity .45s ${EASE}`);
+                        setTimeout(() => { busy = false; pic.style.transition = ""; }, 460);
+                    }));
+                }, 200);
+            }, { passive: true });
+
+            // Thin segment bar at the foot of each picture shows there is more to see.
+            const addBars = () => {
+                document.querySelectorAll(".image-container").forEach(el => {
+                    if (el.querySelector(".swipe-bar") || el.closest(".is-soon, .coming-soon-card")) return;
+                    const l = swatchesFor(el); if (l.length < 2) return;
+                    const bar = document.createElement("span");
+                    bar.className = "swipe-bar"; bar.setAttribute("aria-hidden", "true");
+                    bar.innerHTML = l.map(() => "<i></i>").join("");
+                    el.appendChild(bar); paintBar(el);
                 });
             };
-            if (touch) {
-                let pending = 0;
-                new MutationObserver(() => { if (!pending) pending = requestAnimationFrame(() => { pending = 0; addHints(); }); })
-                    .observe(document.body, { childList: true, subtree: true });
-                document.addEventListener("click", e => {
-                    if (!e.target.closest("[data-card-color], .swatch")) return;
-                    setTimeout(() => document.querySelectorAll(".swipe-hint").forEach(h => updateHint(h.parentElement)), 0);
-                });
-                addHints();
-            }
+            let pending = 0;
+            new MutationObserver(() => { if (!pending) pending = requestAnimationFrame(() => { pending = 0; addBars(); }); })
+                .observe(document.body, { childList: true, subtree: true });
+            document.addEventListener("click", e => {
+                if (!e.target.closest("[data-card-color], .swatch")) return;
+                setTimeout(() => document.querySelectorAll(".swipe-bar").forEach(b => paintBar(b.parentElement)), 0);
+            });
+            addBars();
+
             // A swipe should not also open the product page.
             document.addEventListener("click", e => {
                 if (swiped && !e.target.closest("[data-card-color], .swatch")) { e.preventDefault(); e.stopPropagation(); }
