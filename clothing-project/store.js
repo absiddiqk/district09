@@ -70,8 +70,8 @@
               note: "Fitted waist, baggy width. Available in waist sizes 32, 34, 36, 38 and 40. Suggested for heights 5'5\" to 6'3\" (see the size guide for the height reference by waist). Sold out for now. Coming soon." },
             { id: "d09-collar-tees", category: "collar-tees", group: "collar-tees", status: "soon", name: "D09 Collar T-Shirt",
               tag: "COMING SOON", image: "collar_tee.jpg", note: "A new Collar T-Shirt collection is on the way.", waitlist: "GET DROP UPDATES" },
-            { id: "d09-corporate-shirt", category: "corporate-shirts", group: "corporate-shirts", status: "available", name: "D09 Corporate Shirt",
-              tag: "CORPORATE SHIRT", price: 25000, sizes: ["M", "L", "XL"], colors: [
+            { id: "d09-corporate-shirt", category: "corporate-shirts", group: "corporate-shirts", status: "available", name: "D09 Button Up",
+              tag: "BUTTON UP", price: 25000, sizes: ["M", "L", "XL"], colors: [
                 { name: "Blue Stripe", hex: "#9dbbe3", img: "corporate_shirt_bluestripe.jpg" },
                 { name: "White", hex: SWATCH_HEX.white, img: "corporate_shirt_white.jpg" },
                 { name: "Navy Pinstripe", hex: "#34478f", img: "corporate_shirt_navystripe.jpg" }
@@ -307,7 +307,7 @@
         function renderProducts() {
             const groups = [
                 { id: "classic", category: "henley", title: "CLASSIC HENLEYS", note: "Choose long sleeve or short sleeve. Each style has the same easy-to-shop color and size options." },
-                { id: "corporate-shirts", category: "corporate-shirts", title: "CORPORATE SHIRTS", note: "₦25,000. Blue Stripe, White and Navy Pinstripe, with the District 09 script embroidered on the chest. Sizes M to XL." },
+                { id: "corporate-shirts", category: "corporate-shirts", title: "BUTTON UPS", note: "₦25,000. Blue Stripe, White and Navy Pinstripe, with the District 09 script embroidered on the chest. Sizes M to XL." },
                 { id: "trousers", category: "trousers", title: "CORPORATE TROUSERS", note: "Plain trousers ₦30,000, pinstripe trousers ₦40,000. Plain colors: Black, Brown, Grey, Navy Blue, and White. Pinstripe colors: Black and Navy Blue. Waist sizes 30, 32, 34 and 36." },
                 { id: "baggy-jeans", category: "baggy-jeans", title: "JEANS", note: "Fitted waist, baggy width. ₦45,000, in waist sizes 32 to 40." },
                 { id: "collar-tees", category: "collar-tees", title: "COLLAR T-SHIRT", note: "A new Collar T-Shirt collection is on the way. Sign up for updates when it arrives." }
@@ -1120,7 +1120,7 @@
                             <a href="shop.html">SHOP ALL</a>
                             <ul class="site-menu-sub" aria-label="Shop by category">
                                 <li><a href="shop.html#cat-henley">Henley</a></li>
-                                <li><a href="shop.html#cat-corporate-shirts">Corporate Shirts</a></li>
+                                <li><a href="shop.html#cat-corporate-shirts">Button Ups</a></li>
                                 <li><a href="shop.html#cat-trousers">Trousers</a></li>
                                 <li><a href="shop.html#cat-baggy-jeans">Jeans</a></li>
                                 <li><a href="shop.html#cat-collar-tees">Collar T-Shirt</a></li>
@@ -1223,7 +1223,7 @@
             <h2 id="modalTitle">DISTRICT 09 SIZE GUIDE</h2>
 
             <div class="modal-note">
-                <strong>Henley and corporate shirt sizes:</strong> Available in M, L and XL. Measurements are flat garment sizes.
+                <strong>Henley and button up sizes:</strong> Available in M, L and XL. Measurements are flat garment sizes.
             </div>
 
             <h3 class="modal-subhead">1. Henley Tops</h3>
@@ -1629,7 +1629,7 @@
         /* ---------- LABELLED SECTIONS: Henleys / Trousers / Tees / Corporate ---------- */
         const CATEGORY_LABELS = [
             { key: "henley", label: "HENLEY" },
-            { key: "corporate-shirts", label: "CORPORATE SHIRTS" },
+            { key: "corporate-shirts", label: "BUTTON UPS" },
             { key: "trousers", label: "TROUSERS" },
             { key: "baggy-jeans", label: "JEANS" },
             { key: "collar-tees", label: "COLLAR T-SHIRT" }

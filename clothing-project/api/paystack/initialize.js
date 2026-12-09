@@ -32,7 +32,7 @@ const CATALOG = {
     colors: ["Brown", "Navy Blue"],
   },
   "d09-corporate-shirt": {
-    name: "D09 Corporate Shirt",
+    name: "D09 Button Up",
     price: 25000,
     sizes: ["M", "L", "XL"],
     colors: ["White", "Blue Stripe", "Navy Pinstripe"],
