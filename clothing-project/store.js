@@ -72,8 +72,8 @@
               tag: "COMING SOON", image: "collar_tee.jpg", note: "A new Collar T-Shirt collection is on the way.", waitlist: "GET DROP UPDATES" },
             { id: "d09-corporate-shirt", category: "corporate-shirts", group: "corporate-shirts", status: "available", name: "D09 Corporate Shirt",
               tag: "CORPORATE SHIRT", price: 25000, sizes: ["S", "M", "L", "XL", "2XL"], colors: [
-                { name: "White", hex: SWATCH_HEX.white, img: "corporate_shirt_white.jpg" },
                 { name: "Blue Stripe", hex: "#9dbbe3", img: "corporate_shirt_bluestripe.jpg" },
+                { name: "White", hex: SWATCH_HEX.white, img: "corporate_shirt_white.jpg" },
                 { name: "Navy Pinstripe", hex: "#34478f", img: "corporate_shirt_navystripe.jpg" }
               ], note: "Long sleeve with the District 09 script embroidered on the chest. Sizes S to 2XL." }
         ];
@@ -307,10 +307,10 @@
         function renderProducts() {
             const groups = [
                 { id: "classic", category: "henley", title: "CLASSIC HENLEYS", note: "Choose long sleeve or short sleeve. Each style has the same easy-to-shop color and size options." },
+                { id: "corporate-shirts", category: "corporate-shirts", title: "CORPORATE SHIRTS", note: "₦25,000. Blue Stripe, White and Navy Pinstripe, with the District 09 script embroidered on the chest. Sizes S to 2XL." },
                 { id: "trousers", category: "trousers", title: "CORPORATE TROUSERS", note: "Plain trousers ₦30,000, pinstripe trousers ₦40,000. Plain colors: Black, Brown, Grey, Navy Blue, and White. Pinstripe colors: Black and Navy Blue. Waist sizes 30, 32, 34 and 36." },
                 { id: "baggy-jeans", category: "baggy-jeans", title: "JEANS", note: "Fitted waist, baggy width. ₦45,000, in waist sizes 32 to 40." },
-                { id: "collar-tees", category: "collar-tees", title: "COLLAR T-SHIRT", note: "A new Collar T-Shirt collection is on the way. Sign up for updates when it arrives." },
-                { id: "corporate-shirts", category: "corporate-shirts", title: "CORPORATE SHIRTS", note: "₦25,000. White, Blue Stripe and Navy Pinstripe, with the District 09 script embroidered on the chest. Sizes S to 2XL." }
+                { id: "collar-tees", category: "collar-tees", title: "COLLAR T-SHIRT", note: "A new Collar T-Shirt collection is on the way. Sign up for updates when it arrives." }
             ];
             $("#productSections").innerHTML = groups.map(group => `
                 <section class="product-group" data-group="${group.id}" data-category="${group.category}" aria-label="${group.title}">
@@ -1120,10 +1120,10 @@
                             <a href="shop.html">SHOP ALL</a>
                             <ul class="site-menu-sub" aria-label="Shop by category">
                                 <li><a href="shop.html#cat-henley">Henley</a></li>
+                                <li><a href="shop.html#cat-corporate-shirts">Corporate Shirts</a></li>
                                 <li><a href="shop.html#cat-trousers">Trousers</a></li>
                                 <li><a href="shop.html#cat-baggy-jeans">Jeans</a></li>
                                 <li><a href="shop.html#cat-collar-tees">Collar T-Shirt</a></li>
-                                <li><a href="shop.html#cat-corporate-shirts">Corporate Shirts</a></li>
                             </ul>
                         </li>
                         <li><button type="button" data-open="sizeGuideModal" aria-haspopup="dialog">SIZE GUIDE</button></li>
@@ -1543,10 +1543,10 @@
         /* ---------- LABELLED SECTIONS: Henleys / Trousers / Tees / Corporate ---------- */
         const CATEGORY_LABELS = [
             { key: "henley", label: "HENLEY" },
+            { key: "corporate-shirts", label: "CORPORATE SHIRTS" },
             { key: "trousers", label: "TROUSERS" },
             { key: "baggy-jeans", label: "JEANS" },
-            { key: "collar-tees", label: "COLLAR T-SHIRT" },
-            { key: "corporate-shirts", label: "CORPORATE SHIRTS" }
+            { key: "collar-tees", label: "COLLAR T-SHIRT" }
         ];
         function groupedGridHtml() {
             const groups = CATEGORY_LABELS.map(c => {
