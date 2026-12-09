@@ -1543,7 +1543,53 @@
                 const next = (cur + (dx < 0 ? 1 : -1) + list.length) % list.length;
                 swiped = true; setTimeout(() => { swiped = false; }, 400);
                 list[next].click();
+                const img = el.querySelector(".product-image");
+                if (img) {
+                    img.classList.remove("swipe-in-left", "swipe-in-right"); void img.offsetWidth;
+                    img.classList.add(dx < 0 ? "swipe-in-right" : "swipe-in-left");
+                }
             }, { passive: true });
+            // Touch screens: a "‹ 1 / 3 ›" counter on pictures with several colours, and a one-time nudge.
+            const touch = window.matchMedia && window.matchMedia("(hover: none) and (pointer: coarse)").matches;
+            const updateHint = box => {
+                const hint = box.querySelector(".swipe-hint");
+                const list = swatchesFor(box);
+                if (!hint || list.length < 2) return;
+                let cur = list.findIndex(b => b.getAttribute("aria-pressed") === "true");
+                hint.querySelector("b").textContent = `${(cur < 0 ? 0 : cur) + 1} / ${list.length}`;
+            };
+            let nudged = false;
+            const nudgeObserver = "IntersectionObserver" in window ? new IntersectionObserver(entries => {
+                entries.forEach(en => {
+                    if (nudged || !en.isIntersecting) return;
+                    nudged = true; nudgeObserver.disconnect();
+                    try { if (sessionStorage.getItem("d09_swipe_nudged")) return; sessionStorage.setItem("d09_swipe_nudged", "1"); } catch (_) {}
+                    const img = en.target.querySelector(".product-image");
+                    if (img) setTimeout(() => img.classList.add("swipe-nudge"), 400);
+                });
+            }, { threshold: 0.7 }) : null;
+            const addHints = () => {
+                if (!touch) return;
+                document.querySelectorAll(".image-container").forEach(box => {
+                    if (box.querySelector(".swipe-hint") || box.closest(".is-soon, .coming-soon-card")) return;
+                    if (swatchesFor(box).length < 2) return;
+                    const hint = document.createElement("span");
+                    hint.className = "swipe-hint"; hint.setAttribute("aria-hidden", "true");
+                    hint.innerHTML = "<i>&lsaquo;</i><b></b><i>&rsaquo;</i>";
+                    box.appendChild(hint); updateHint(box);
+                    if (nudgeObserver && !nudged) nudgeObserver.observe(box);
+                });
+            };
+            if (touch) {
+                let pending = 0;
+                new MutationObserver(() => { if (!pending) pending = requestAnimationFrame(() => { pending = 0; addHints(); }); })
+                    .observe(document.body, { childList: true, subtree: true });
+                document.addEventListener("click", e => {
+                    if (!e.target.closest("[data-card-color], .swatch")) return;
+                    setTimeout(() => document.querySelectorAll(".swipe-hint").forEach(h => updateHint(h.parentElement)), 0);
+                });
+                addHints();
+            }
             // A swipe should not also open the product page.
             document.addEventListener("click", e => {
                 if (swiped && !e.target.closest("[data-card-color], .swatch")) { e.preventDefault(); e.stopPropagation(); }
