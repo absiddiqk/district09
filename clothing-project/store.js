@@ -70,8 +70,12 @@
               note: "Fitted waist, baggy width. Available in waist sizes 32, 34, 36, 38 and 40. Suggested for heights 5'5\" to 6'3\" (see the size guide for the height reference by waist). Sold out for now. Coming soon." },
             { id: "d09-collar-tees", category: "collar-tees", group: "collar-tees", status: "soon", name: "D09 Collar T-Shirt",
               tag: "COMING SOON", image: "collar_tee.jpg", note: "A new Collar T-Shirt collection is on the way.", waitlist: "GET DROP UPDATES" },
-            { id: "d09-corporate-shirts", category: "corporate-shirts", group: "corporate-shirts", status: "soon", name: "D09 Corporate Shirts",
-              tag: "COMING SOON", image: "cooprate_shirt.jpg", note: "The new Corporate Shirt collection is on the way.", waitlist: "GET DROP UPDATES" }
+            { id: "d09-corporate-shirt", category: "corporate-shirts", group: "corporate-shirts", status: "available", name: "D09 Corporate Shirt",
+              tag: "CORPORATE SHIRT", price: 25000, sizes: ["S", "M", "L", "XL", "2XL"], colors: [
+                { name: "White", hex: SWATCH_HEX.white, img: "corporate_shirt_white.jpg" },
+                { name: "Blue Stripe", hex: "#9dbbe3", img: "corporate_shirt_bluestripe.jpg" },
+                { name: "Navy Pinstripe", hex: "#34478f", img: "corporate_shirt_navystripe.jpg" }
+              ], note: "Long sleeve with the District 09 script embroidered on the chest. Sizes S to 2XL." }
         ];
         // Henley offer: ₦25,000 from 14 November 2026 to 1 January 2027 (West Africa Time). Keep in step with api/paystack/initialize.js.
         const OFFER_START = Date.parse("2026-11-14T00:00:00+01:00");
@@ -303,10 +307,10 @@
         function renderProducts() {
             const groups = [
                 { id: "classic", category: "henley", title: "CLASSIC HENLEYS", note: "Choose long sleeve or short sleeve. Each style has the same easy-to-shop color and size options." },
-                { id: "trousers", category: "trousers", title: "CORPORATE TROUSERS", note: "Plain trousers ₦30,000, pinstripe trousers ₦40,000. Plain colors: Black, Brown, Grey, Navy Blue, and White. Pinstripe colors: Black, Brown, Grey, Navy Blue, and White. Waist sizes 30, 32, 34 and 36." },
+                { id: "trousers", category: "trousers", title: "CORPORATE TROUSERS", note: "Plain trousers ₦30,000, pinstripe trousers ₦40,000. Plain colors: Black, Brown, Grey, Navy Blue, and White. Pinstripe colors: Black and Navy Blue. Waist sizes 30, 32, 34 and 36." },
                 { id: "baggy-jeans", category: "baggy-jeans", title: "JEANS", note: "Fitted waist, baggy width. ₦45,000, in waist sizes 32 to 40." },
                 { id: "collar-tees", category: "collar-tees", title: "COLLAR T-SHIRT", note: "A new Collar T-Shirt collection is on the way. Sign up for updates when it arrives." },
-                { id: "corporate-shirts", category: "corporate-shirts", title: "CORPORATE SHIRTS", note: "A new Corporate Shirt collection is on the way. Sign up for updates when it arrives." }
+                { id: "corporate-shirts", category: "corporate-shirts", title: "CORPORATE SHIRTS", note: "₦25,000. White, Blue Stripe and Navy Pinstripe, with the District 09 script embroidered on the chest. Sizes S to 2XL." }
             ];
             $("#productSections").innerHTML = groups.map(group => `
                 <section class="product-group" data-group="${group.id}" data-category="${group.category}" aria-label="${group.title}">
@@ -1480,7 +1484,7 @@
 
         /* ---------- PRODUCT CARDS (picture + price only) ---------- */
         // Cards show the background-free cutout of each colour (falls back to the original photo).
-        const IMG_VERSION = "20261207c"; // bump when product images change so browsers fetch the new files
+        const IMG_VERSION = "20261209a"; // bump when product images change so browsers fetch the new files
         const soldCutoutImg = (c, alt) => `<img src="${esc(cutoutSrc(c.img))}" alt="${esc(alt)}" class="product-image" style="object-fit:contain" loading="lazy" width="600" height="800" data-fallback="${esc(c.img)}" onerror="this.onerror=null;this.src=this.dataset.fallback">`;
         const cutoutSrc = img => "cutouts/" + img.replace(/\.jpg$/, "") + ".webp?v=" + IMG_VERSION;
         function productCardHtml(p) {

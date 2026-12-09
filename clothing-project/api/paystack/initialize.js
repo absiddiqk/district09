@@ -31,6 +31,12 @@ const CATALOG = {
     sizes: ["M", "L"],
     colors: ["Brown", "Navy Blue"],
   },
+  "d09-corporate-shirt": {
+    name: "D09 Corporate Shirt",
+    price: 25000,
+    sizes: ["S", "M", "L", "XL", "2XL"],
+    colors: ["White", "Blue Stripe", "Navy Pinstripe"],
+  },
   // Trousers mirror the sizes and colours the storefront offers (store.js PRODUCTS).
   "plain-trouser": {
     name: "D09 Plain Trouser",
