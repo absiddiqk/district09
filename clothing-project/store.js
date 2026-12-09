@@ -50,7 +50,7 @@
             { name: "Black", hex: SWATCH_HEX.black, img: "stripped_pants.jpg", fit: "contain" },
             { name: "Navy Blue", hex: SWATCH_HEX.navy, img: "striped_navybluepants.jpg", fit: "contain" }
         ];
-        const trouserSizes = ["30", "32", "34", "36"];
+        const trouserSizes = ["30", "32", "34", "36", "38"];
         const jeansSizes = ["32", "34", "36", "38", "40"];
         const isWaistSized = p => p.category === "trousers" || p.category === "baggy-jeans";
 
@@ -61,10 +61,10 @@
               tag: "CLASSIC / SHORT SLEEVE", price: 25000, sizes: ["M", "L", "XL"], colors: shadesFor("short_sleeve") },
             { id: "plain-trouser", category: "trousers", group: "trousers", status: "available", name: "D09 Plain Trouser",
               tag: "PLAIN TROUSER", price: 30000, sizes: trouserSizes, colors: plainTrouserColors,
-              note: "Available in waist sizes 30, 32, 34 and 36." },
+              note: "Available in waist sizes 30, 32, 34, 36 and 38." },
             { id: "pinstripe-trouser", category: "trousers", group: "trousers", status: "available", name: "D09 Pinstripe Trouser",
               tag: "PINSTRIPE TROUSER", price: 40000, sizes: trouserSizes, colors: stripedTrouserColors,
-              note: "Available in black and navy blue, waist sizes 30, 32, 34 and 36. More colours coming soon." },
+              note: "Available in black and navy blue, waist sizes 30, 32, 34, 36 and 38. More colours coming soon." },
             { id: "baggy-jeans", category: "baggy-jeans", group: "baggy-jeans", status: "soon", soldOut: true, name: "D09 Jeans",
               tag: "SOLD OUT", waitlist: "NOTIFY ME WHEN BACK", price: 45000, sizes: jeansSizes, colors: [{ name: "Black", hex: SWATCH_HEX.black, img: "baggy_jeans.jpg", fit: "cover" }],
               note: "Fitted waist, baggy width. Available in waist sizes 32, 34, 36, 38 and 40. Suggested for heights 5'5\" to 6'3\" (see the size guide for the height reference by waist). Sold out for now. Coming soon." },
@@ -308,7 +308,7 @@
             const groups = [
                 { id: "classic", category: "henley", title: "CLASSIC HENLEYS", note: "Choose long sleeve or short sleeve. Each style has the same easy-to-shop color and size options." },
                 { id: "corporate-shirts", category: "corporate-shirts", title: "BUTTON UPS", note: "₦25,000. Blue Stripe, White and Navy Pinstripe, with the District 09 script embroidered on the chest. Sizes M to XL." },
-                { id: "trousers", category: "trousers", title: "CORPORATE TROUSERS", note: "Plain trousers ₦30,000, pinstripe trousers ₦40,000. Plain colors: Black, Brown, Grey, Navy Blue, and White. Pinstripe colors: Black and Navy Blue. Waist sizes 30, 32, 34 and 36." },
+                { id: "trousers", category: "trousers", title: "CORPORATE TROUSERS", note: "Plain trousers ₦30,000, pinstripe trousers ₦40,000. Plain colors: Black, Brown, Grey, Navy Blue, and White. Pinstripe colors: Black and Navy Blue. Waist sizes 30, 32, 34, 36 and 38." },
                 { id: "baggy-jeans", category: "baggy-jeans", title: "JEANS", note: "Fitted waist, baggy width. ₦45,000, in waist sizes 32 to 40." },
                 { id: "collar-tees", category: "collar-tees", title: "COLLAR T-SHIRT", note: "A new Collar T-Shirt collection is on the way. Sign up for updates when it arrives." }
             ];
@@ -1241,6 +1241,7 @@
                     <tr><th scope="row">32</th><td>32"</td><td>39"</td><td>32"</td></tr>
                     <tr><th scope="row">34</th><td>34"</td><td>41"</td><td>32.5"</td></tr>
                     <tr><th scope="row">36</th><td>36"</td><td>43"</td><td>33"</td></tr>
+                    <tr><th scope="row">38</th><td>38"</td><td>45"</td><td>33"</td></tr>
                 </tbody>
             </table>
 

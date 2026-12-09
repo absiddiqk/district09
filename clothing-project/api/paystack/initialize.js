@@ -41,7 +41,7 @@ const CATALOG = {
   "plain-trouser": {
     name: "D09 Plain Trouser",
     price: 30000,
-    sizes: ["30", "32", "34", "36"],
+    sizes: ["30", "32", "34", "36", "38"],
     colors: ["Black", "Brown", "Grey", "Navy Blue", "White"],
   },
   "baggy-jeans": {
@@ -53,7 +53,7 @@ const CATALOG = {
   "pinstripe-trouser": {
     name: "D09 Pinstripe Trouser",
     price: 40000,
-    sizes: ["30", "32", "34", "36"],
+    sizes: ["30", "32", "34", "36", "38"],
     colors: ["Black", "Navy Blue"],
   },
 };
