@@ -56,9 +56,9 @@
 
         const PRODUCTS = [
             { id: "classic-henley", category: "henley", group: "classic", status: "available", name: "D09 Classic Henley — Long Sleeve",
-              tag: "CLASSIC / LONG SLEEVE", price: 25000, sizes: ["S", "M", "L", "XL", "2XL"], colors: shadesFor("plain") },
+              tag: "CLASSIC / LONG SLEEVE", price: 25000, sizes: ["M", "L", "XL"], colors: shadesFor("plain") },
             { id: "short-sleeve-henley", category: "henley", group: "classic", status: "available", name: "D09 Classic Henley — Short Sleeve",
-              tag: "CLASSIC / SHORT SLEEVE", price: 25000, sizes: ["S", "M", "L", "XL", "2XL"], colors: shadesFor("short_sleeve") },
+              tag: "CLASSIC / SHORT SLEEVE", price: 25000, sizes: ["M", "L", "XL"], colors: shadesFor("short_sleeve") },
             { id: "plain-trouser", category: "trousers", group: "trousers", status: "available", name: "D09 Plain Trouser",
               tag: "PLAIN TROUSER", price: 30000, sizes: trouserSizes, colors: plainTrouserColors,
               note: "Available in waist sizes 30, 32, 34 and 36." },
@@ -71,11 +71,11 @@
             { id: "d09-collar-tees", category: "collar-tees", group: "collar-tees", status: "soon", name: "D09 Collar T-Shirt",
               tag: "COMING SOON", image: "collar_tee.jpg", note: "A new Collar T-Shirt collection is on the way.", waitlist: "GET DROP UPDATES" },
             { id: "d09-corporate-shirt", category: "corporate-shirts", group: "corporate-shirts", status: "available", name: "D09 Corporate Shirt",
-              tag: "CORPORATE SHIRT", price: 25000, sizes: ["S", "M", "L", "XL", "2XL"], colors: [
+              tag: "CORPORATE SHIRT", price: 25000, sizes: ["M", "L", "XL"], colors: [
                 { name: "Blue Stripe", hex: "#9dbbe3", img: "corporate_shirt_bluestripe.jpg" },
                 { name: "White", hex: SWATCH_HEX.white, img: "corporate_shirt_white.jpg" },
                 { name: "Navy Pinstripe", hex: "#34478f", img: "corporate_shirt_navystripe.jpg" }
-              ], note: "Long sleeve with the District 09 script embroidered on the chest. Sizes S to 2XL." }
+              ], note: "Long sleeve with the District 09 script embroidered on the chest. Sizes M to XL." }
         ];
         // Henley offer: ₦25,000 from 14 November 2026 to 1 January 2027 (West Africa Time). Keep in step with api/paystack/initialize.js.
         const OFFER_START = Date.parse("2026-11-14T00:00:00+01:00");
@@ -307,7 +307,7 @@
         function renderProducts() {
             const groups = [
                 { id: "classic", category: "henley", title: "CLASSIC HENLEYS", note: "Choose long sleeve or short sleeve. Each style has the same easy-to-shop color and size options." },
-                { id: "corporate-shirts", category: "corporate-shirts", title: "CORPORATE SHIRTS", note: "₦25,000. Blue Stripe, White and Navy Pinstripe, with the District 09 script embroidered on the chest. Sizes S to 2XL." },
+                { id: "corporate-shirts", category: "corporate-shirts", title: "CORPORATE SHIRTS", note: "₦25,000. Blue Stripe, White and Navy Pinstripe, with the District 09 script embroidered on the chest. Sizes M to XL." },
                 { id: "trousers", category: "trousers", title: "CORPORATE TROUSERS", note: "Plain trousers ₦30,000, pinstripe trousers ₦40,000. Plain colors: Black, Brown, Grey, Navy Blue, and White. Pinstripe colors: Black and Navy Blue. Waist sizes 30, 32, 34 and 36." },
                 { id: "baggy-jeans", category: "baggy-jeans", title: "JEANS", note: "Fitted waist, baggy width. ₦45,000, in waist sizes 32 to 40." },
                 { id: "collar-tees", category: "collar-tees", title: "COLLAR T-SHIRT", note: "A new Collar T-Shirt collection is on the way. Sign up for updates when it arrives." }
@@ -1181,11 +1181,9 @@
 
         // Flat garment measurements: [inches, cm] for chest, length, sleeve, shoulder.
         const HENLEY_SIZES = [
-            { size: "S", label: "Small (S)", chest: [19.3, 49], length: [25.2, 64], sleeve: [27.0, 69], shoulder: [16.3, 42] },
             { size: "M", label: "Medium (M)", chest: [21.1, 54], length: [25.6, 65], sleeve: [28.0, 71], shoulder: [17.5, 45] },
             { size: "L", label: "Large (L)", chest: [22.8, 58], length: [26.0, 66], sleeve: [28.9, 74], shoulder: [18.7, 48] },
-            { size: "XL", label: "Extra Large (XL)", chest: [24.6, 63], length: [26.4, 67], sleeve: [29.9, 76], shoulder: [19.9, 51] },
-            { size: "2XL", label: "2XL", chest: [26.4, 67], length: [26.8, 68], sleeve: [30.9, 79], shoulder: [21.1, 54] }
+            { size: "XL", label: "Extra Large (XL)", chest: [24.6, 63], length: [26.4, 67], sleeve: [29.9, 76], shoulder: [19.9, 51] }
         ];
         const henleySizeRowsHtml = (labelKey) => HENLEY_SIZES.map(r => {
             const cell = m => `<td>${m[0].toFixed(1)}" <span class="cm">(${m[1]} cm)</span></td>`;
@@ -1225,7 +1223,7 @@
             <h2 id="modalTitle">DISTRICT 09 SIZE GUIDE</h2>
 
             <div class="modal-note">
-                <strong>Henley sizes:</strong> Available in S, M, L, XL and 2XL. Measurements are flat garment sizes.
+                <strong>Henley and corporate shirt sizes:</strong> Available in M, L and XL. Measurements are flat garment sizes.
             </div>
 
             <h3 class="modal-subhead">1. Henley Tops</h3>

@@ -10,13 +10,13 @@ const CATALOG = {
   "classic-henley": {
     name: "D09 Classic Henley",
     price: 25000,
-    sizes: ["S", "M", "L", "XL", "2XL"],
+    sizes: ["M", "L", "XL"],
     colors: ["Black", "White", "Burnt Orange", "Navy Blue"],
   },
   "short-sleeve-henley": {
     name: "D09 Short Sleeve Henley",
     price: 25000,
-    sizes: ["S", "M", "L", "XL", "2XL"],
+    sizes: ["M", "L", "XL"],
     colors: ["Black", "White", "Burnt Orange", "Navy Blue"],
   },
   "d09-signature-henley": {
@@ -34,7 +34,7 @@ const CATALOG = {
   "d09-corporate-shirt": {
     name: "D09 Corporate Shirt",
     price: 25000,
-    sizes: ["S", "M", "L", "XL", "2XL"],
+    sizes: ["M", "L", "XL"],
     colors: ["White", "Blue Stripe", "Navy Pinstripe"],
   },
   // Trousers mirror the sizes and colours the storefront offers (store.js PRODUCTS).
