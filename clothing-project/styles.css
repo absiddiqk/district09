@@ -977,3 +977,10 @@ html { scroll-behavior: smooth; }
 .qty-stepper button:hover:not(:disabled) { background: #171717; color: #fff; }
 .qty-stepper button:disabled { opacity: .3; cursor: default; }
 .qty-stepper .qty-value { min-width: 48px; text-align: center; font-weight: 700; font-size: 15px; }
+
+/* Swipe through colours on product pictures (phones) */
+@media (hover: none) and (pointer: coarse) {
+  .featured-card .image-container,
+  .shop-product .image-container,
+  .product-card .image-container { touch-action: pan-y; }
+}

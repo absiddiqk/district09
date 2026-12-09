@@ -1514,6 +1514,42 @@
             </div>`;
         }
 
+        // Phones: swipe left/right on a product picture to move through its colours.
+        (function () {
+            let sx = 0, sy = 0, box = null, swiped = false;
+            const swatchesFor = el => {
+                for (let n = el; n && n !== document.body; n = n.parentElement) {
+                    const list = n.querySelectorAll("[data-card-color], .swatch[data-action='color']");
+                    if (list.length > 1) return [...list];
+                }
+                return [];
+            };
+            document.addEventListener("touchstart", e => {
+                if (e.touches.length !== 1) { box = null; return; }
+                box = e.target.closest(".image-container");
+                if (!box) return;
+                sx = e.touches[0].clientX; sy = e.touches[0].clientY;
+            }, { passive: true });
+            document.addEventListener("touchend", e => {
+                if (!box) return;
+                const t = e.changedTouches[0];
+                const dx = t.clientX - sx, dy = t.clientY - sy;
+                const el = box; box = null;
+                if (Math.abs(dx) < 40 || Math.abs(dx) < Math.abs(dy) * 1.5) return;
+                const list = swatchesFor(el);
+                if (list.length < 2) return;
+                let cur = list.findIndex(b => b.getAttribute("aria-pressed") === "true");
+                if (cur < 0) cur = 0;
+                const next = (cur + (dx < 0 ? 1 : -1) + list.length) % list.length;
+                swiped = true; setTimeout(() => { swiped = false; }, 400);
+                list[next].click();
+            }, { passive: true });
+            // A swipe should not also open the product page.
+            document.addEventListener("click", e => {
+                if (swiped && !e.target.closest("[data-card-color], .swatch")) { e.preventDefault(); e.stopPropagation(); }
+            }, true);
+        })();
+
         // Colour dots on a card change the picture and the link, without leaving the page.
         document.addEventListener("click", e => {
             const dot = e.target.closest("[data-card-color]");
