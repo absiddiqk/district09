@@ -49,6 +49,7 @@
                 <a href="#cat-trousers">Trousers</a>
                 <a href="#cat-baggy-jeans">Jeans</a>
                 <a href="#cat-collar-tees">Collar T-Shirt</a>
+                <span class="nav-pill" aria-hidden="true"></span>
             </nav>
             <div class="section-heading">
                 <p class="eyebrow">DISTRICT 09 / THE COLLECTION</p>
@@ -95,11 +96,54 @@
 
     <script src="store.js"></script>
 <script id="product-nav-spy">
-(function(){try{var hd=document.querySelector('header');function setH(){if(hd)document.documentElement.style.setProperty('--hdr',hd.offsetHeight+'px');}setH();window.addEventListener('resize',setH);window.addEventListener('load',setH);var links=[].slice.call(document.querySelectorAll('.product-nav a'));if(!links.length||!('IntersectionObserver' in window))return;
+(function(){try{
+var hd=document.querySelector('header');
+function setH(){if(hd)document.documentElement.style.setProperty('--hdr',hd.offsetHeight+'px');}
+setH();window.addEventListener('resize',setH);window.addEventListener('load',setH);
+var nav=document.querySelector('.product-nav');
+var links=[].slice.call(document.querySelectorAll('.product-nav a'));
+if(!nav||!links.length)return;
+var pill=nav.querySelector('.nav-pill');
+var reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+var current=null;
+function placePill(a,instant){
+  if(!pill||!a)return;
+  if(instant||reduce)pill.style.transition='none';
+  pill.style.width=a.offsetWidth+'px';
+  pill.style.height=a.offsetHeight+'px';
+  pill.style.transform='translate('+a.offsetLeft+'px,'+a.offsetTop+'px)';
+  pill.style.opacity='1';
+  if(instant||reduce){void pill.offsetWidth;pill.style.transition='';}
+}
+function set(a,instant){
+  links.forEach(function(x){x.removeAttribute('aria-current');});
+  if(!a)return;
+  a.setAttribute('aria-current','true');current=a;placePill(a,instant);
+}
 var map={};links.forEach(function(a){map[a.getAttribute('href').slice(1)]=a;});
-function set(id){links.forEach(function(a){a.removeAttribute('aria-current');});if(map[id])map[id].setAttribute('aria-current','true');}
-var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting)set(e.target.id);});},{rootMargin:'-30% 0px -60% 0px'});
-var tries=0,t=setInterval(function(){var found=0;Object.keys(map).forEach(function(id){var el=document.getElementById(id);if(el&&!el.__spy){el.__spy=1;io.observe(el);}if(el)found++;});if(++tries>20||found===links.length)clearInterval(t);},300);}catch(e){}})();
+function byId(id){return map[id]||null;}
+var io=null;
+if('IntersectionObserver' in window){
+  io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting)set(byId(e.target.id));});},{rootMargin:'-30% 0px -60% 0px'});
+}
+var tries=0,t=setInterval(function(){var found=0;Object.keys(map).forEach(function(id){var el=document.getElementById(id);if(el&&io&&!el.__spy){el.__spy=1;io.observe(el);}if(el)found++;});if(++tries>20||found===links.length)clearInterval(t);},300);
+window.addEventListener('resize',function(){placePill(current,true);});
+// Tapping a category: slide the capsule and glide the page to the section quickly.
+function glideTo(y,duration){
+  if(reduce){window.scrollTo({top:y,behavior:'instant'});return;}
+  var start=window.pageYOffset,dist=y-start,t0=null;
+  function step(ts){if(t0===null)t0=ts;var p=Math.min(1,(ts-t0)/duration);var e=1-Math.pow(1-p,3);window.scrollTo({top:start+dist*e,behavior:'instant'});if(p<1)requestAnimationFrame(step);}
+  requestAnimationFrame(step);
+}
+links.forEach(function(a){a.addEventListener('click',function(e){
+  var id=a.getAttribute('href').slice(1);var el=document.getElementById(id);if(!el)return;
+  e.preventDefault();set(a);
+  var offset=(parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--hdr'))||64)+70;
+  var y=el.getBoundingClientRect().top+window.pageYOffset-offset;
+  glideTo(Math.max(0,y),420);
+  if(history.replaceState)history.replaceState(null,'','#'+id);
+});});
+}catch(e){}})();
 </script>
 </body>
 </html>
