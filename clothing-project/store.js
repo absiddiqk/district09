@@ -58,7 +58,7 @@
             { id: "classic-henley", category: "henley", group: "classic", status: "available", name: "D09 Classic Henley — Long Sleeve",
               tag: "CLASSIC / LONG SLEEVE", price: 25000, regularPrice: 30000, sizes: ["M", "L", "XL"], colors: shadesFor("plain") },
             { id: "short-sleeve-henley", category: "henley", group: "classic", status: "available", name: "D09 Classic Henley — Short Sleeve",
-              tag: "CLASSIC / SHORT SLEEVE", price: 25000, regularPrice: 27000, sizes: ["M", "L", "XL"], colors: shadesFor("short_sleeve") },
+              tag: "CLASSIC / SHORT SLEEVE", price: 25000, regularPrice: 27000, sizes: ["M", "L", "XL"], colors: shadesFor("short_sleeve").map(c => ["Burnt Orange", "Navy Blue"].includes(c.name) ? { ...c, status: "soon", soldOut: true } : c) },
             { id: "plain-trouser", category: "trousers", group: "trousers", status: "soon", soldOut: true, name: "D09 Plain Trouser",
               tag: "SOLD OUT", waitlist: "NOTIFY ME WHEN BACK", price: 32500, regularPrice: 35000, sizes: trouserSizes, colors: plainTrouserColors,
               note: "Available in waist sizes 30, 32, 34, 36 and 38." },
@@ -256,7 +256,7 @@
                         <div class="color-swatches" role="group" aria-label="Color">
                             ${p.colors.map((c, idx) => `
                                 <button type="button" class="swatch" data-action="color" data-index="${idx}"
-                                    style="background:${c.hex}" aria-label="${esc(c.name)}${c.status === "soon" ? " — coming soon" : ""}" title="${esc(c.name)}${c.status === "soon" ? " — coming soon" : ""}"
+                                    style="background:${c.hex}" aria-label="${esc(c.name)}${c.soldOut ? " — sold out" : c.status === "soon" ? " — coming soon" : ""}" title="${esc(c.name)}${c.soldOut ? " — sold out" : c.status === "soon" ? " — coming soon" : ""}"
                                     aria-pressed="${idx === sel.color}" ${single ? "disabled" : ""}></button>`).join("")}
                         </div>
                     </div>
@@ -429,12 +429,13 @@
             const addButton = $(".add-to-bag-btn", card);
             const comingSoon = color.status === "soon";
             imageContainer.classList.toggle("color-preview-coming-soon", comingSoon);
+            imageContainer.classList.toggle("color-preview-sold-out", !!color.soldOut);
             image.style.objectFit = color.fit || "cover";
             image.style.objectPosition = color.position || "center center";
-            image.alt = `${p.name} in ${color.name}${comingSoon ? " — coming soon" : ""}`;
+            image.alt = `${p.name} in ${color.name}${color.soldOut ? " — sold out" : comingSoon ? " — coming soon" : ""}`;
             if (addButton) {
                 addButton.disabled = comingSoon;
-                addButton.textContent = comingSoon ? "COMING SOON" : "ADD TO BAG";
+                addButton.textContent = color.soldOut ? "SOLD OUT" : comingSoon ? "COMING SOON" : "ADD TO BAG";
             }
             const buyButton = $(".buy-now-btn", card);
             if (buyButton) buyButton.hidden = comingSoon;

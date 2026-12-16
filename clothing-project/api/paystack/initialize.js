@@ -6,6 +6,9 @@ const offerActive = () => false;
 // Sold out for now (shown as "coming soon" on the site). Remove an id to sell it again.
 const SOLD_OUT = new Set(["baggy-jeans", "plain-trouser", "pinstripe-trouser"]);
 
+// Sold out in one colour only ("product id|colour").
+const SOLD_OUT_COLORS = new Set(["short-sleeve-henley|Burnt Orange", "short-sleeve-henley|Navy Blue"]);
+
 const CATALOG = {
   "classic-henley": {
     name: "D09 Classic Henley",
@@ -215,6 +218,7 @@ module.exports = async (req, res) => {
       if (
         !product ||
         SOLD_OUT.has(item.id) ||
+        SOLD_OUT_COLORS.has(item.id + "|" + item.color) ||
         !product.sizes.includes(item.size) ||
         !product.colors.includes(item.color) ||
         !Number.isInteger(quantity) ||
