@@ -1,6 +1,6 @@
 const crypto = require("node:crypto");
 
-// The launch-offer window is over: prices are set in the CATALOG below. offer_price is no longer used.
+// The launch-offer window is over: prices are set in the CATALOG below (current sale prices). offer_price is no longer used.
 const offerActive = () => false;
 
 // Sold out for now (shown as "coming soon" on the site). Remove an id to sell it again.
@@ -9,38 +9,38 @@ const SOLD_OUT = new Set(["baggy-jeans"]);
 const CATALOG = {
   "classic-henley": {
     name: "D09 Classic Henley",
-    price: 30000,
+    price: 26500,
     sizes: ["M", "L", "XL"],
     colors: ["Black", "White", "Burnt Orange", "Navy Blue"],
   },
   "short-sleeve-henley": {
     name: "D09 Short Sleeve Henley",
-    price: 27000,
+    price: 25000,
     sizes: ["M", "L", "XL"],
     colors: ["Black", "White", "Burnt Orange", "Navy Blue"],
   },
   "d09-signature-henley": {
     name: "D09 Signature Henley — Long Sleeve",
-    price: 30000,
+    price: 26500,
     sizes: ["M", "L"],
     colors: ["Brown", "Navy Blue"],
   },
   "d09-signature-henley-short-sleeve": {
     name: "D09 Signature Henley — Short Sleeve",
-    price: 27000,
+    price: 25000,
     sizes: ["M", "L"],
     colors: ["Brown", "Navy Blue"],
   },
   "d09-corporate-shirt": {
     name: "D09 Button Up",
-    price: 30000,
+    price: 26500,
     sizes: ["M", "L", "XL"],
     colors: ["White", "Blue Stripe", "Navy Pinstripe"],
   },
   // Trousers mirror the sizes and colours the storefront offers (store.js PRODUCTS).
   "plain-trouser": {
     name: "D09 Plain Trouser",
-    price: 38000,
+    price: 33500,
     sizes: ["30", "32", "34", "36", "38"],
     colors: ["Black", "Brown", "Grey", "Navy Blue", "White"],
   },
@@ -52,7 +52,7 @@ const CATALOG = {
   },
   "pinstripe-trouser": {
     name: "D09 Pinstripe Trouser",
-    price: 45000,
+    price: 41500,
     sizes: ["30", "32", "34", "36", "38"],
     colors: ["Black", "Navy Blue"],
   },

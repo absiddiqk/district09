@@ -56,14 +56,14 @@
 
         const PRODUCTS = [
             { id: "classic-henley", category: "henley", group: "classic", status: "available", name: "D09 Classic Henley — Long Sleeve",
-              tag: "CLASSIC / LONG SLEEVE", price: 30000, sizes: ["M", "L", "XL"], colors: shadesFor("plain") },
+              tag: "CLASSIC / LONG SLEEVE", price: 26500, regularPrice: 30000, sizes: ["M", "L", "XL"], colors: shadesFor("plain") },
             { id: "short-sleeve-henley", category: "henley", group: "classic", status: "available", name: "D09 Classic Henley — Short Sleeve",
-              tag: "CLASSIC / SHORT SLEEVE", price: 27000, sizes: ["M", "L", "XL"], colors: shadesFor("short_sleeve") },
+              tag: "CLASSIC / SHORT SLEEVE", price: 25000, regularPrice: 27000, sizes: ["M", "L", "XL"], colors: shadesFor("short_sleeve") },
             { id: "plain-trouser", category: "trousers", group: "trousers", status: "available", name: "D09 Plain Trouser",
-              tag: "PLAIN TROUSER", price: 38000, sizes: trouserSizes, colors: plainTrouserColors,
+              tag: "PLAIN TROUSER", price: 33500, regularPrice: 38000, sizes: trouserSizes, colors: plainTrouserColors,
               note: "Available in waist sizes 30, 32, 34, 36 and 38." },
             { id: "pinstripe-trouser", category: "trousers", group: "trousers", status: "available", name: "D09 Pinstripe Trouser",
-              tag: "PINSTRIPE TROUSER", price: 45000, sizes: trouserSizes, colors: stripedTrouserColors,
+              tag: "PINSTRIPE TROUSER", price: 41500, regularPrice: 45000, sizes: trouserSizes, colors: stripedTrouserColors,
               note: "Available in black and navy blue, waist sizes 30, 32, 34, 36 and 38. More colours coming soon." },
             { id: "baggy-jeans", category: "baggy-jeans", group: "baggy-jeans", status: "soon", soldOut: true, name: "D09 Jeans",
               tag: "SOLD OUT", waitlist: "NOTIFY ME WHEN BACK", price: 45000, sizes: jeansSizes, colors: [{ name: "Black", hex: SWATCH_HEX.black, img: "baggy_jeans.jpg", fit: "cover" }],
@@ -71,7 +71,7 @@
             { id: "d09-collar-tees", category: "collar-tees", group: "collar-tees", status: "soon", name: "D09 Collar T-Shirt",
               tag: "COMING SOON", image: "collar_tee.jpg", note: "A new Collar T-Shirt collection is on the way.", waitlist: "GET DROP UPDATES" },
             { id: "d09-corporate-shirt", category: "corporate-shirts", group: "corporate-shirts", status: "available", name: "D09 Button Up",
-              tag: "BUTTON UP", price: 30000, sizes: ["M", "L", "XL"], colors: [
+              tag: "BUTTON UP", price: 26500, regularPrice: 30000, sizes: ["M", "L", "XL"], colors: [
                 { name: "Blue Stripe", hex: "#9dbbe3", img: "corporate_shirt_bluestripe.jpg" },
                 { name: "White", hex: SWATCH_HEX.white, img: "corporate_shirt_white.jpg" },
                 { name: "Navy Pinstripe", hex: "#34478f", img: "corporate_shirt_navystripe.jpg" }
@@ -166,7 +166,7 @@
             ? `<span class="price-was" aria-label="Regular price ${money(p.regularPrice)}">${money(p.regularPrice)}</span><span class="price-now">${money(p.price)}</span>`
             : money(p.price);
         const firstOrderNote = p => p.regularPrice
-            ? `<p class="first-order-note"><strong>Offer ends January 1st.</strong> Henleys return to ${money(p.regularPrice)} after.</p>` : "";
+            ? `<p class="first-order-note"><strong>Sale price.</strong> Regular price ${money(p.regularPrice)}.</p>` : "";
         const bagTotal = () => bag.reduce((s, i) => s + lineTotal(i), 0);
         const bagCount = () => bag.reduce((s, i) => s + i.quantity, 0);
 
@@ -307,8 +307,8 @@
         function renderProducts() {
             const groups = [
                 { id: "classic", category: "henley", title: "CLASSIC HENLEYS", note: "Choose long sleeve or short sleeve. Each style has the same easy-to-shop color and size options." },
-                { id: "corporate-shirts", category: "corporate-shirts", title: "BUTTON UPS", note: "₦30,000. Blue Stripe, White and Navy Pinstripe, with the District 09 script embroidered on the chest. Sizes M to XL." },
-                { id: "trousers", category: "trousers", title: "CORPORATE TROUSERS", note: "Plain trousers ₦38,000, pinstripe trousers ₦45,000. Plain colors: Black, Brown, Grey, Navy Blue, and White. Pinstripe colors: Black and Navy Blue. Waist sizes 30, 32, 34, 36 and 38." },
+                { id: "corporate-shirts", category: "corporate-shirts", title: "BUTTON UPS", note: "₦26,500. Blue Stripe, White and Navy Pinstripe, with the District 09 script embroidered on the chest. Sizes M to XL." },
+                { id: "trousers", category: "trousers", title: "CORPORATE TROUSERS", note: "Plain trousers ₦33,500, pinstripe trousers ₦41,500. Plain colors: Black, Brown, Grey, Navy Blue, and White. Pinstripe colors: Black and Navy Blue. Waist sizes 30, 32, 34, 36 and 38." },
                 { id: "baggy-jeans", category: "baggy-jeans", title: "JEANS", note: "Fitted waist, baggy width. ₦45,000, in waist sizes 32 to 40." },
                 { id: "collar-tees", category: "collar-tees", title: "COLLAR T-SHIRT", note: "A new Collar T-Shirt collection is on the way. Sign up for updates when it arrives." }
             ];
@@ -1306,7 +1306,7 @@
                         <span id="checkoutDeliveryLabel">Delivery fee</span>
                         <span id="checkoutDeliveryFee">Choose your state</span>
                     </div>
-                    <p class="first-order-note" id="checkoutFirstOrderNote" hidden>Offer price applied to your Henleys. The offer ends January 1st.</p>
+                    <p class="first-order-note" id="checkoutFirstOrderNote" hidden>Sale prices applied to your bag.</p>
                     <div class="checkout-summary-total">
                         <span id="checkoutTotalLabel">Total (before delivery)</span>
                         <span id="checkoutTotal">₦0</span>
@@ -1503,7 +1503,7 @@
                 </div>` : "";
             return `
             <div class="featured-card" data-card-id="${esc(p.id)}">
-                <a class="card-link" href="product.html?id=${encodeURIComponent(p.id)}" aria-label="${esc(p.name)}, ${money(p.price)}${p.regularPrice ? " first order price, regular price " + money(p.regularPrice) : ""}">
+                <a class="card-link" href="product.html?id=${encodeURIComponent(p.id)}" aria-label="${esc(p.name)}, ${money(p.price)}${p.regularPrice ? " sale price, regular price " + money(p.regularPrice) : ""}">
                     <div class="image-container card-cutout"><img src="${esc(cutoutSrc(first.img))}" alt="${esc(`${p.name} in ${first.name}`)}" class="product-image" style="object-fit:contain" loading="lazy" width="600" height="800" data-fallback="${esc(first.img)}" data-fit="${first.fit || "cover"}" onerror="this.onerror=null;this.src=this.dataset.fallback;this.style.objectFit=this.dataset.fit;this.parentNode.classList.remove('card-cutout')"></div>
                     <div class="featured-meta">
                         <span class="featured-name">${esc(p.name)}</span>
