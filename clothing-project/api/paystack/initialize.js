@@ -9,7 +9,7 @@ const SOLD_OUT = new Set(["baggy-jeans"]);
 const CATALOG = {
   "classic-henley": {
     name: "D09 Classic Henley",
-    price: 26500,
+    price: 25000,
     sizes: ["M", "L", "XL"],
     colors: ["Black", "White", "Burnt Orange", "Navy Blue"],
   },
@@ -21,7 +21,7 @@ const CATALOG = {
   },
   "d09-signature-henley": {
     name: "D09 Signature Henley — Long Sleeve",
-    price: 26500,
+    price: 25000,
     sizes: ["M", "L"],
     colors: ["Brown", "Navy Blue"],
   },

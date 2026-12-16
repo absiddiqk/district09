@@ -56,7 +56,7 @@
 
         const PRODUCTS = [
             { id: "classic-henley", category: "henley", group: "classic", status: "available", name: "D09 Classic Henley — Long Sleeve",
-              tag: "CLASSIC / LONG SLEEVE", price: 26500, regularPrice: 30000, sizes: ["M", "L", "XL"], colors: shadesFor("plain") },
+              tag: "CLASSIC / LONG SLEEVE", price: 25000, regularPrice: 30000, sizes: ["M", "L", "XL"], colors: shadesFor("plain") },
             { id: "short-sleeve-henley", category: "henley", group: "classic", status: "available", name: "D09 Classic Henley — Short Sleeve",
               tag: "CLASSIC / SHORT SLEEVE", price: 25000, regularPrice: 27000, sizes: ["M", "L", "XL"], colors: shadesFor("short_sleeve") },
             { id: "plain-trouser", category: "trousers", group: "trousers", status: "available", name: "D09 Plain Trouser",
