@@ -40,7 +40,7 @@ const CATALOG = {
   // Trousers mirror the sizes and colours the storefront offers (store.js PRODUCTS).
   "plain-trouser": {
     name: "D09 Plain Trouser",
-    price: 33500,
+    price: 32500,
     sizes: ["30", "32", "34", "36", "38"],
     colors: ["Black", "Brown", "Grey", "Navy Blue", "White"],
   },
@@ -52,7 +52,7 @@ const CATALOG = {
   },
   "pinstripe-trouser": {
     name: "D09 Pinstripe Trouser",
-    price: 41500,
+    price: 40500,
     sizes: ["30", "32", "34", "36", "38"],
     colors: ["Black", "Navy Blue"],
   },
