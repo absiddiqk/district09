@@ -75,7 +75,7 @@
                 { name: "Blue Stripe", hex: "#9dbbe3", img: "corporate_shirt_bluestripe.jpg" },
                 { name: "White", hex: SWATCH_HEX.white, img: "corporate_shirt_white.jpg" },
                 { name: "Navy Pinstripe", hex: "#34478f", img: "corporate_shirt_navystripe.jpg" }
-              ], note: "Long sleeve with the District 09 script embroidered on the chest. Sizes M to XXL." }
+              ], note: "Long sleeve with the District 09 script on the chest. Sizes M to XXL." }
         ];
         // Henley offer: ₦25,000 from 14 November 2026 to 1 January 2027 (West Africa Time). Keep in step with api/paystack/initialize.js.
         const OFFER_START = Date.parse("2026-11-14T00:00:00+01:00");
@@ -307,7 +307,7 @@
         function renderProducts() {
             const groups = [
                 { id: "classic", category: "henley", title: "CLASSIC HENLEYS", note: "Choose long sleeve or short sleeve. Each style has the same easy-to-shop color and size options." },
-                { id: "corporate-shirts", category: "corporate-shirts", title: "BUTTON UPS", note: "₦26,500. Blue Stripe, White and Navy Pinstripe, with the District 09 script embroidered on the chest. Sizes M to XXL." },
+                { id: "corporate-shirts", category: "corporate-shirts", title: "BUTTON UPS", note: "₦26,500. Blue Stripe, White and Navy Pinstripe, with the District 09 script on the chest. Sizes M to XXL." },
                 { id: "trousers", category: "trousers", title: "CORPORATE TROUSERS", note: "Plain trousers ₦32,500, pinstripe trousers ₦40,500. Plain colors: Black, Brown, Grey, Navy Blue, and White. Pinstripe colors: Black and Navy Blue. Waist sizes 30, 32, 34, 36 and 38." },
                 { id: "baggy-jeans", category: "baggy-jeans", title: "JEANS", note: "Fitted waist, baggy width. ₦45,000, in waist sizes 32 to 40." },
                 { id: "collar-tees", category: "collar-tees", title: "COLLAR T-SHIRT", note: "A new Collar T-Shirt collection is on the way. Sign up for updates when it arrives." }
