@@ -34,7 +34,7 @@ const CATALOG = {
   "d09-corporate-shirt": {
     name: "D09 Button Up",
     price: 26500,
-    sizes: ["M", "L", "XL"],
+    sizes: ["M", "L", "XL", "XXL"],
     colors: ["White", "Blue Stripe", "Navy Pinstripe"],
   },
   // Trousers mirror the sizes and colours the storefront offers (store.js PRODUCTS).
