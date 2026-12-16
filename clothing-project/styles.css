@@ -205,6 +205,12 @@
         .swatch:hover:not(:disabled) { transform: scale(1.12); }
         .swatch[aria-pressed="true"]::after { border-color: var(--ink); }
         .swatch:disabled { opacity: 1; cursor: default; }
+        /* Sold-out colour: struck through with a diagonal line */
+        .swatch.swatch-sold-out { opacity: .55; }
+        .swatch.swatch-sold-out::after {
+            background: linear-gradient(to top right, transparent calc(50% - .75px), var(--ink) calc(50% - .75px), var(--ink) calc(50% + .75px), transparent calc(50% + .75px));
+            border-radius: 50%;
+        }
 
         .size-pills { display: flex; gap: 6px; }
         .size-pill {

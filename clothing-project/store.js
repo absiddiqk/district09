@@ -209,7 +209,7 @@
                         <div class="option-row">
                             <span class="option-label">Color: <b class="current-color">${esc(p.colors[0].name)}</b></span>
                             <div class="color-swatches" role="group" aria-label="${esc(p.name)} color">
-                                ${p.colors.map((c, idx) => `<button type="button" class="swatch" data-action="color" data-index="${idx}" style="background:${c.hex}" aria-label="${esc(c.name)}" title="${esc(c.name)}" aria-pressed="${idx === sel.color}" ${single ? "disabled" : ""}></button>`).join("")}
+                                ${p.colors.map((c, idx) => `<button type="button" class="swatch${c.soldOut ? " swatch-sold-out" : ""}" data-action="color" data-index="${idx}" style="background:${c.hex}" aria-label="${esc(c.name)}" title="${esc(c.name)}" aria-pressed="${idx === sel.color}" ${single ? "disabled" : ""}></button>`).join("")}
                             </div>
                         </div>
                         <div class="option-row">
@@ -255,7 +255,7 @@
                         <span class="option-label">Color: <b class="current-color">${esc(p.colors[0].name)}</b></span>
                         <div class="color-swatches" role="group" aria-label="Color">
                             ${p.colors.map((c, idx) => `
-                                <button type="button" class="swatch" data-action="color" data-index="${idx}"
+                                <button type="button" class="swatch${c.soldOut ? " swatch-sold-out" : ""}" data-action="color" data-index="${idx}"
                                     style="background:${c.hex}" aria-label="${esc(c.name)}${c.soldOut ? " — sold out" : c.status === "soon" ? " — coming soon" : ""}" title="${esc(c.name)}${c.soldOut ? " — sold out" : c.status === "soon" ? " — coming soon" : ""}"
                                     aria-pressed="${idx === sel.color}" ${single ? "disabled" : ""}></button>`).join("")}
                         </div>
@@ -1454,7 +1454,7 @@
                         <div class="option-row">
                             <span class="option-label">Color: <b class="current-color">${esc(first.name)}</b></span>
                             <div class="color-swatches" role="group" aria-label="${esc(p.name)} color">
-                                ${p.colors.map((c, idx) => `<button type="button" class="swatch" data-action="color" data-index="${idx}" style="background:${c.hex}" aria-label="${esc(c.name)}" title="${esc(c.name)}" aria-pressed="${idx === sel.color}" ${single ? "disabled" : ""}></button>`).join("")}
+                                ${p.colors.map((c, idx) => `<button type="button" class="swatch${c.soldOut ? " swatch-sold-out" : ""}" data-action="color" data-index="${idx}" style="background:${c.hex}" aria-label="${esc(c.name)}" title="${esc(c.name)}" aria-pressed="${idx === sel.color}" ${single ? "disabled" : ""}></button>`).join("")}
                             </div>
                         </div>
                         <div class="option-row">
@@ -1500,7 +1500,7 @@
             }
             const swatches = p.colors.length > 1 ? `
                 <div class="color-swatches card-swatches" role="group" aria-label="${esc(p.name)} colours">
-                    ${p.colors.map((c, idx) => `<button type="button" class="swatch" data-card-color="${idx}" style="background:${c.hex}" aria-label="${esc(c.name)}" title="${esc(c.name)}" aria-pressed="${idx === 0}"></button>`).join("")}
+                    ${p.colors.map((c, idx) => `<button type="button" class="swatch${c.soldOut ? " swatch-sold-out" : ""}" data-card-color="${idx}" style="background:${c.hex}" aria-label="${esc(c.name)}" title="${esc(c.name)}" aria-pressed="${idx === 0}"></button>`).join("")}
                 </div>` : "";
             return `
             <div class="featured-card" data-card-id="${esc(p.id)}">
