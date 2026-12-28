@@ -4,7 +4,7 @@ const crypto = require("node:crypto");
 const offerActive = () => false;
 
 // Sold out for now (shown as "coming soon" on the site). Remove an id to sell it again.
-const SOLD_OUT = new Set(["baggy-jeans"]);
+const SOLD_OUT = new Set(["baggy-jeans", "d09-corporate-shirt", "plain-trouser", "pinstripe-trouser"]);
 
 // Sold out in one colour only ("product id|colour").
 const SOLD_OUT_COLORS = new Set();
@@ -42,7 +42,7 @@ const CATALOG = {
   },
   // Trousers mirror the sizes and colours the storefront offers (store.js PRODUCTS).
   "plain-trouser": {
-    name: "D09 Plain Trouser",
+    name: "D09 Flare Trouser",
     price: 32500,
     sizes: ["30", "32", "34", "36", "38"],
     colors: ["Black", "Brown", "Grey", "Navy Blue", "White"],
@@ -54,7 +54,7 @@ const CATALOG = {
     colors: ["Black"],
   },
   "pinstripe-trouser": {
-    name: "D09 Pinstripe Trouser",
+    name: "D09 Pinstripe Flare Trouser",
     price: 40500,
     sizes: ["30", "32", "34", "36", "38"],
     colors: ["Black", "Navy Blue"],
