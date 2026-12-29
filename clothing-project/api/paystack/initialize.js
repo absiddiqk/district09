@@ -79,7 +79,7 @@ const DELIVERY_FEES = {
   "Edo": 4500,
   "Ekiti": 6000,
   "Enugu": 5000,
-  "FCT Abuja": 4500,
+  "FCT Abuja": 3500,
   "Gombe": 7000,
   "Imo": 5500,
   "Jigawa": 7500,

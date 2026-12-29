@@ -16,7 +16,7 @@
         const DELIVERY_FEES = {
             "Abia": 5500, "Adamawa": 8000, "Akwa Ibom": 7000, "Anambra": 5000, "Bauchi": 6500,
             "Bayelsa": 7000, "Benue": 6000, "Borno": 9000, "Cross River": 7000, "Delta": 5500,
-            "Ebonyi": 5500, "Edo": 4500, "Ekiti": 6000, "Enugu": 5000, "FCT Abuja": 4500,
+            "Ebonyi": 5500, "Edo": 4500, "Ekiti": 6000, "Enugu": 5000, "FCT Abuja": 3500,
             "Gombe": 7000, "Imo": 5500, "Jigawa": 7500, "Kaduna": 5500, "Kano": 7000,
             "Katsina": 7500, "Kebbi": 8000, "Kogi": 2000, "Kwara": 6000, "Lagos": 6500,
             "Nasarawa": 5000, "Niger": 5500, "Ogun": 6500, "Ondo": 5500, "Osun": 6000,
